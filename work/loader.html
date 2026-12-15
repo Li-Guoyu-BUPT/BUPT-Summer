@@ -1,14 +1,20 @@
 <style>
-#loading{background:linear-gradient(0deg,#051528ef,#05152866 75%),url('avenue.jpg') center/cover;text-align:left;display:flex;justify-content:center;flex-direction:column;align-items:center;padding:24px}
-#loading section{width:min(420px,100%);background:#071b2dd9;padding:32px;backdrop-filter:blur(12px);border-radius:22px;border:1px solid #fff3}
-#loading h1{font-size:34px;margin:12px 0 22px;letter-spacing:4px}
+#loading{background:#171512;z-index:10;text-align:left;display:flex;justify-content:center;flex-direction:column;align-items:center;padding:24px}
+#loading section{width:min(420px,100%);padding:20px}
+#loading h1{font:500 clamp(42px,8vw,68px)/1.3 Georgia,"Noto Serif SC","Songti SC",serif;margin:12px 0 22px;letter-spacing:4px}
 #loading p,#loading a{font-size:14px;letter-spacing:0;line-height:1.8}
-#loading a{color:#adf0db}progress{display:block;accent-color:#adf0db;width:100%;height:8px}
+#loading a{color:#f9dca2}progress{display:block;accent-color:#f9dca2;width:100%;height:5px}
 </style>
 <script>
 async function startCampus(){
  const panel = document.getElementById("loading")
- panel.innerHTML='<section><small>BUPT SUMMER　 /　 CAMPUS WALK</small><h1>北邮之夏</h1><progress id="meter"></progress><p id="stage">正在连接西土城校区…</p><p>建议使用电脑浏览器，开启硬件加速。<br>WASD 行走，拖动鼠标环视，1–5 切换天气。</p><a href="https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest">下载离线版 ↗</a></section>'
+ panel.innerHTML='<section><h1>北邮之夏</h1><progress id="meter" aria-label="校园模型下载进度"></progress><p id="stage" role="status">正在连接西土城校区…</p><p>建议使用电脑浏览器，开启硬件加速。<br>WASD 或按住「前进」行走，拖动画面环视。</p><a href="./">返回首页</a>　<a href="https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest">下载离线版 ↗</a></section>'
+ const home = document.createElement("a")
+ home.href="./"
+ home.setAttribute("aria-label","返回首页")
+ home.textContent="←"
+ home.style.cssText="color:inherit;text-decoration:none;display:grid;place-items:center;width:42px;font-size:22px"
+ document.querySelector("nav").prepend(home)
  const stage = document.getElementById("stage"), meter = document.getElementById("meter")
  const fail = () => {stage.textContent="载入失败。请用支持 WebGL 2 的新版浏览器刷新，或下载离线版。"}
  window.onerror=fail

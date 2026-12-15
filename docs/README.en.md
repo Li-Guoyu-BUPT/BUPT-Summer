@@ -1,16 +1,26 @@
-# BUPT Summer
+<a href="https://li-guoyu-bupt.github.io/BUPT-Summer/"><img width="100%" alt="BUPT Summer at the west gate · Open the campus tour" src="cover.jpg"></a>
 
 [Walk through campus](https://li-guoyu-bupt.github.io/BUPT-Summer/) · [Download the offline edition](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest) · [中文](../README.md)
 
-![BUPT Summer at the west gate](cover.jpg)
+## From the west gate to Teaching Building 3
 
 BUPT Summer is an unofficial, third-person tour of the Xitucheng campus of Beijing University of Posts and Telecommunications. We combine public map data, reference photographs and community feedback to reconstruct outdoor spaces in Blender and bring them to the browser with Three.js.
 
-Start at the west gate. Follow the tree-lined avenue to the fountain, or jump to one of 111 entries in the location menu. Virtual students choose paths at junctions and carry umbrellas when it rains. The game interface is in Chinese.
+Start at the [west gate at sunset](https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=gate). Follow the tree-lined avenue to the fountain, or jump to one of 111 entries in the location menu. Virtual students choose paths at junctions and carry umbrellas when it rains. The game interface is in Chinese.
+
+Choose a starting point below to enter the scene directly.
+
+<p align="center">
+  <a href="https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=street"><img width="32%" alt="Honglou shopping street in sunshine" src="start-street.jpg"></a>
+  <a href="https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=snow"><img width="32%" alt="Teaching Building 3 in the snow" src="start-snow.jpg"></a>
+  <a href="https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=night"><img width="32%" alt="A starry night at Shiguang Square" src="start-night.jpg"></a>
+</p>
 
 ![Students walking through the campus](CampusLife.webp)
 
 ## Controls
+
+On the web start screen, pick a scene and press the gold button. The first visit loads about 10 MB of model data. On touch screens, hold **前进** to walk and drag to turn.
 
 Use **WASD** to walk, **Shift** to run, drag to look around and scroll to zoom. Press **1–5** to switch between sunshine, rain, snow, sunset and a starry night. Press **G** to look up, **M** for an aerial view and **H** to hide the interface. Under **设置** you can change crowd density, enable the fountain and turn on high resolution.
 

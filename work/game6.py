@@ -51,7 +51,7 @@ if online:
     loader = (root/"loader.html").read_text(encoding="utf8")
     text = text.replace('<script type="application/octet-stream" id=asset>@DATA@</script><script>', loader)
     text = text.replace('</script></html>', '</script><script>startCampus()</script></html>')
-    (site / "index.html").write_text(text,encoding="utf8")
+    (site / "walk.html").write_text(text,encoding="utf8")
     (site / ".nojekyll").touch()
 else:
     asset = base64.b64encode(glb.read_bytes()).decode()

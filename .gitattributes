@@ -3,6 +3,6 @@
 *.jpg binary
 *.webp binary
 *.ps1 text eol=crlf
-docs/index.html linguist-generated=true
+docs/walk.html linguist-generated=true
 docs/campus.bin linguist-generated=true
 work/*.json linguist-generated=true

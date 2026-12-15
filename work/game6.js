@@ -632,6 +632,7 @@ $("bird").onclick = () => setOver(!over);
 let surroundings = [];
 function setOver(o) {
   over = o;
+  $("forward").hidden = o;
   for (const m of surroundings) m.visible = !o;
   $("bird").textContent = o ? "步行 M" : "全景 M";
   player.visible = !o;
@@ -710,7 +711,7 @@ function lookSky() {
     gaze = null;
   }
 }
-function weather(i) {
+function weather(i, save = true) {
   const [name, swatch, h, g, a, l, b, f] = modes[i];
   wx.mode.value = i;
   wx.evening.value = +(i === 3);
@@ -728,7 +729,7 @@ function weather(i) {
     e.setAttribute("aria-pressed", k === i),
   );
   try {
-    localStorage.setItem("bupt.weather", i);
+    if (save) localStorage.setItem("bupt.weather", i);
   } catch {}
 }
 $("sun").onclick = () => {
@@ -752,7 +753,15 @@ let initial = 0;
 try {
   initial = Number(localStorage.getItem("bupt.weather")) || 0;
 } catch {}
-weather(modes[initial] ? initial : 0);
+// A shared scene sets the opening shot without changing the saved weather.
+const scenes = new Map([
+  ["gate", ["西门", 3]],
+  ["street", ["红楼商业街", 0]],
+  ["snow", ["教三楼", 2]],
+  ["night", ["时光广场", 4]],
+]);
+const opening = scenes.get(new URLSearchParams(location.search).get("scene"));
+weather(opening ? opening[1] : modes[initial] ? initial : 0, false);
 document.addEventListener("pointerdown", (e) => {
   if (!e.target.closest("#climate,#sun")) $("climate").hidden = true;
 });
@@ -782,6 +791,12 @@ window.onkeydown = (e) => {
   if (e.code == "Escape") $("menu").hidden = true;
 };
 window.onkeyup = (e) => (keys[e.code] = false);
+const forward = $("forward");
+forward.onpointerdown = (e) => {
+  forward.setPointerCapture(e.pointerId);
+  keys.forward = true;
+};
+forward.onlostpointercapture = () => (keys.forward = false);
 window.onblur = () => Object.keys(keys).forEach((k) => (keys[k] = false));
 canvas.onpointerdown = (e) => {
   canvas.setPointerCapture(e.pointerId);
@@ -2366,7 +2381,7 @@ function minimap() {
   ctx.save();
   ctx.translate(170 + (P.x - x) * f, 170 + (P.z - z) * f);
   ctx.rotate(theta);
-  ctx.fillStyle = "#aaffd6";
+  ctx.fillStyle = "#f9dca2";
   ctx.beginPath();
   ctx.moveTo(0, -19);
   ctx.lineTo(12, 13);
@@ -2606,7 +2621,7 @@ let prev = performance.now();
 function frame(t) {
   let dt = Math.min(0.065, (t - prev) * 0.001);
   prev = t;
-  let f = +!!keys.KeyW - +!!keys.KeyS,
+  let f = +!!(keys.KeyW || keys.forward) - +!!keys.KeyS,
     side = +!!keys.KeyD - +!!keys.KeyA,
     ang = theta + Math.atan2(side, f),
     run = keys.ShiftLeft || keys.ShiftRight,
@@ -2720,7 +2735,15 @@ new GLTFLoader().parse(
       }
     });
     life = campusLife(scene, window.routes, floorAt, P, cam);
-    jump(dest[0]);
+    if (opening) {
+      const [name] = opening;
+      chosen = records.find((row) => row[1] === name);
+      jump([name, ...quick[name]]);
+      if (name === "西门") {
+        pitch = -0.071;
+        zoom = 6.5;
+      }
+    } else jump(dest[0]);
     $("loading").remove();
     requestAnimationFrame(frame);
   },

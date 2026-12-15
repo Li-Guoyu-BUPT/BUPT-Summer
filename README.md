@@ -1,76 +1,88 @@
-<p align="center"><a href="https://li-guoyu-bupt.github.io/BUPT-Summer/"><img width="100%" alt="北邮之夏 · BUPT Summer | 北京邮电大学西土城校区" src="docs/cover.jpg"></a></p>
+<p align="center"><a href="https://li-guoyu-bupt.github.io/BUPT-Summer/"><img width="100%" alt="北邮之夏 · BUPT Summer — 北京邮电大学西土城校区 3D 漫游，点击进入" src="docs/cover.jpg"></a></p>
 
-<div align="center">
+<p align="center">
+  <strong><a href="https://li-guoyu-bupt.github.io/BUPT-Summer/">在线漫游</a></strong>　 ·　 <a href="https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest">下载离线版</a>　 ·　 <a href="#操作指南">操作指南</a>　 ·　 <a href="https://github.com/Li-Guoyu-BUPT/BUPT-Summer/issues/new?template=campus.md">校园纠错</a>　 ·　 <a href="docs/README.en.md">English</a>
+</p>
 
-**[▶ 在线漫游](https://li-guoyu-bupt.github.io/BUPT-Summer/)**　 ·　 **[↓ 下载离线版](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest)**　 ·　 [校园纠错](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/issues/new?template=campus.md)　 ·　 [English](docs/README.en.md)
+## 从西门到教三，你还认得这条路吗？
 
-</div>
+**北邮之夏** 把北京邮电大学西土城校区搬进了浏览器。从[晚霞里的西门](https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=gate)走进来，沿摩斯电码路穿过树荫。第一次来，可以提前找找上课的地方。毕业了，也可以再走一遍当年的路。
 
-## 在浏览器里，走一遍北邮
+**换个地方出发**　点击下方画面，直接进入对应的地点和天气。
 
-**北邮之夏** 是一个由校园爱好者制作的北京邮电大学西土城校区 3D 漫游项目。我们结合公开地图、校园照片和在校反馈，重建教学楼、宿舍、运动场和连接它们的小路。希望新生能提前熟悉校园，毕业生也能再走一次从西门到教三的路。
+<p align="center">
+  <a href="https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=street"><img width="32%" alt="晴日红楼 · 前往红楼商业街" src="docs/start-street.jpg"></a>
+  <a href="https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=snow"><img width="32%" alt="教三初雪 · 前往教三楼" src="docs/start-snow.jpg"></a>
+  <a href="https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=night"><img width="32%" alt="广场星夜 · 前往时光广场" src="docs/start-night.jpg"></a>
+</p>
 
-从西门走进校园，沿摩斯电码路穿过树荫。下雨时，路过的同学会撑起伞。傍晚到校训石旁看晚霞，入夜去时光广场，按 **G** 抬头看银河。
+## 等一场雨，或是一次日落
 
-<p align="center"><img width="100%" alt="实机录制 · 雨天走过西门，傍晚经过校训石" src="docs/CampusLife.webp"></p>
+下雨时，路过的同学会撑起伞。按 <kbd>4</kbd>，在校训石旁看晚霞。等不及天黑，可以按 <kbd>5</kbd> 切到银河夜，再按 <kbd>G</kbd> 抬头。
 
-| 111 个地点条目 | 5 种天气与时段 | 4 档校园人流 |
-| :--- | :--- | :--- |
-| 输入楼名、简称或地标，跳转到附近并查看建模依据。 | 在晴天、雨天、雪天、傍晚和银河夜之间自由切换。 | 从独自散步到 440 名虚拟学生在校园里走动。 |
+<p align="center"><img width="100%" alt="实机录制，雨中走过西门，傍晚经过校训石" src="docs/CampusLife.webp"></p>
 
-## 开始漫游
+## 操作指南
 
-[打开在线版](https://li-guoyu-bupt.github.io/BUPT-Summer/)，推荐使用支持 WebGL 2 的桌面 Chrome 或 Edge。首次载入需下载约 10 MB 的模型数据。也可以[下载试玩包](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest/download/BUPT-Summer-v6-play.zip)，解压后双击 **北邮漫游.html**，无需安装或联网。
+[在线版](https://li-guoyu-bupt.github.io/BUPT-Summer/) 推荐使用支持 WebGL 2 的桌面 Chrome 或 Edge。选好起点再点出发，首次进入需加载约 10 MB 的模型。手机上可按住「前进」行走，拖动画面转向。
 
-| 操作 | 按键 |
+[下载离线试玩包](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest/download/BUPT-Summer-v6-play.zip)，解压后双击 **北邮漫游.html**，无需安装或联网。
+
+| 动作 | 电脑操作 |
 | --- | --- |
-| 行走 / 加速 | W A S D / Shift |
-| 环视 / 调整远近 | 拖动鼠标 / 滚轮 |
-| 晴天、雨天、雪天、傍晚、银河夜 | 1 至 5 |
-| 仰望天空 / 恢复视角 | G |
-| 切换全景 / 隐藏界面 | M / H |
+| 行走、跑步 | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 移动，按住 <kbd>Shift</kbd> 加速 |
+| 环视、缩放 | 拖动鼠标，滚动滚轮 |
+| 切换天气与时段 | <kbd>1</kbd> 晴天　<kbd>2</kbd> 雨天　<kbd>3</kbd> 雪天　<kbd>4</kbd> 傍晚　<kbd>5</kbd> 银河夜 |
+| 切换视角 | <kbd>G</kbd> 仰望　<kbd>M</kbd> 全景　<kbd>H</kbd> 隐藏界面 |
 
-**地点** 支持在 111 个地点条目中搜索和跳转。试试“教三楼”“红楼商业街”“体育馆侧梯”和“音乐喷泉”。
+**找一栋楼**　打开「地点」，用楼名、简称或地标搜索 111 个地点条目。试试「教三楼」「体育馆侧梯」或「音乐喷泉」。跳转后还能查看建模依据。
 
-**设置** 里可切换人流、音乐喷泉和高清画面。默认选择日常人流，喷泉和高清关闭。开启喷泉后，跳转到“音乐喷泉”近看水柱。允许本地存储时会保留偏好。
+**调节人流**　在「设置」里选择无人、稀疏、日常或热闹，对应 0、96、242 或 440 名虚拟学生。默认使用日常人流，音乐喷泉和高清画面默认关闭。浏览器允许本地存储时会记住设置。
 
-| 雪中的教三楼 | 时光广场的夜空 |
-| --- | --- |
-| ![教三](docs/snow.jpg) | ![时光广场](docs/night.jpg) |
-| **红楼商业街** | **漫游设置** |
-| ![红楼](docs/street.jpg) | ![设置](docs/settings.jpg) |
+## 西土城是怎样建起来的
 
-## 这座校园是怎么做的
-
-我们用 OpenStreetMap 整理建筑轮廓和道路，结合[实景记录](docs/evidence.md)，在 Blender 中生成建筑、室外台阶和植被，导出 glTF 场景。Three.js 负责实时渲染，着色器模拟湿路、涟漪、屋顶积雪和星空。
-
-学生会在路口选路、在尽头折返、偶尔停步，遇到玩家会尝试让行。方向、速度、发型、衣着和背包由固定随机种子生成。全校模拟人数可选 0、96、242 或 440 人。近景使用实例化网格绘制人物，远处的学生不绘制，切到全景时继续模拟路线。
-
-路网来自校内道路与步道中心线。构建时剔除建筑、树干和西门立柱周围的区域。路线测试以最高人流模拟 60 秒，每秒抽查一次所有学生的位置。路口避让是简化规则，拥挤时仍可能短暂重叠。模拟人流不代表真实学生行程。
+我们根据 OpenStreetMap 整理道路和建筑轮廓，对照[校园实景记录](docs/evidence.md)与在校反馈，在 Blender 中生成建筑、室外台阶和植被，再导出 glTF 场景。Three.js 负责实时渲染，着色器模拟雨后路面、涟漪、屋顶积雪和星空。
 
 ![夕阳下的林荫道](docs/avenue.jpg)
 
-## 本地构建
+<details>
+<summary><strong>行人怎样选路和避让？</strong></summary>
 
-在项目根目录执行。构建需要 Node.js、npm 和 Python 3，可使用 Windows 环境。项目包含预生成的校园 GLB 和路线数据，构建漫游无需启动 Blender。
+路网来自校内道路与步道中心线。构建时剔除建筑、树干和西门立柱周围的区域。学生会在路口选路、在尽头折返、偶尔停步，遇到玩家会尝试让行。方向、速度、发型、衣着和背包由固定随机种子生成。近景采用实例化网格，远处不绘制人物，全景模式下仍会模拟路线。
+
+路线测试以最高人流模拟 60 秒，每秒抽查一次所有学生的位置。路口避让采用简化规则，拥挤时仍可能短暂重叠。模拟人流不代表真实学生行程。
+
+</details>
+
+<details>
+<summary><strong>本地构建与源码索引</strong></summary>
+
+安装 Node.js、npm 和 Python 3，在项目根目录执行以下命令。仓库已包含压缩模型和路线数据，构建漫游无需启动 Blender。
 
 ~~~sh
 npm ci --prefix work
 npm test --prefix work
 npm run build --prefix work
+npm run site --prefix work
+python -m http.server 8000 --directory docs
 ~~~
 
-用浏览器打开 `outputs/v6/北邮漫游.html`。在 Windows 上可选运行 `./work/launcher6.ps1` 生成未签名的启动器。启动器将内嵌网页解压到临时目录，再调用系统浏览器。
+访问 http://localhost:8000/ 预览网页，或直接打开 `outputs/v6/北邮漫游.html` 体验离线版。Windows 用户可选运行 `./work/launcher6.ps1` 生成未签名的启动器。启动器将内嵌网页解压到临时目录，再调用系统浏览器。
 
 | 文件 | 用途 |
 | --- | --- |
-| [game6.html](work/game6.html) · [game6.js](work/game6.js) | 界面、视角、天气、喷泉与碰撞 |
+| [index.html](docs/index.html) · [summer.css](docs/summer.css) | 首页、场景选择与操作指南 |
+| [game6.html](work/game6.html) · [game6.js](work/game6.js) | 漫游界面、视角、天气、喷泉与碰撞 |
 | [routes6.py](work/routes6.py) · [students6.js](work/students6.js) | 可行走路网、选路和步态 |
-| [checkroutes.mjs](work/checkroutes.mjs) · [test6.py](work/test6.py) | 路线回归和浏览器交互测试 |
+| [checkroutes.mjs](work/checkroutes.mjs) · [test6.py](work/test6.py) · [test_site.py](work/test_site.py) | 路线、离线版与网页交互测试 |
 | [build4.py](work/build4.py) · [模型重建](docs/build.md) | 生成 V6 沿用的校园场景 |
-| [loop6.py](work/loop6.py) | 录制本页实机动图 |
+| [cover.py](work/cover.py) · [loop6.py](work/loop6.py) | 生成本页封面、场景入口与实机动图 |
 
-## 地图与授权
+</details>
+
+## 校园纠错与授权
+
+如果你记得某栋楼的门朝另一边开，或某段台阶和实景有出入，欢迎[留下地点和参考资料](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/issues/new?template=campus.md)。也可以先读[贡献指南](CONTRIBUTING.md)。
 
 这是个人制作的校园室外场景，未获校方认证。建筑高度、部分立面和台阶尺寸仍有估计。银河、路灯效果与天气为艺术化表达。请勿将模型用于导航或测绘。
 

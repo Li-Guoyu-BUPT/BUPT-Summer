@@ -1,0 +1,111 @@
+:root {
+  --ink: #171512;
+  --paper: #fffdfa;
+  --gold: #f9dca2;
+  --edge: clamp(28px, 4.5vw, 96px);
+  --serif: Georgia, "Noto Serif SC", "Songti SC", STSong, SimSun, serif;
+  color: var(--paper);
+  background: var(--ink);
+  font: 16px/1.6 "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+* {box-sizing: border-box}
+body, h1, h2, p, dd {margin: 0}
+a {text-decoration: none; color: inherit}
+a:focus-visible, button:focus-visible {outline: 3px solid white; outline-offset: 5px}
+main {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(22px, 4vh, 60px) var(--edge) clamp(44px, 7vh, 100px);
+  gap: 25vh;
+}
+.panorama, .panorama::after {position: absolute; inset: 0; z-index: -1; overflow: hidden}
+.panorama img {width: 100%; height: 100%; object-fit: cover; object-position: center 43%}
+.panorama::after {
+  content: "";
+  z-index: 0;
+  /* Neutral scrim for text over bright sky and snow. */
+  background: linear-gradient(#100e0cb8, transparent 24%, transparent 44%, #100e0c80 66%, #100e0cf5); /* taste-skill-ignore neutral photo scrim */
+}
+header, nav, nav a, .intro, .brand, .enter {display: flex; align-items: center}
+header, .intro {justify-content: space-between}
+.brand {font: italic 26px/1 var(--serif); gap: 15px}
+.brand svg {color: var(--gold)}
+nav {gap: clamp(22px, 2.6vw, 48px)}
+nav a {min-height: 44px; gap: 7px}
+nav a:hover, button:hover {color: var(--gold)}
+.intro {align-items: flex-end}
+h1 {font: 500 clamp(76px, 8.6vw, 200px)/1.12 var(--serif); margin-left: -.04em}
+.title p {margin: 20px 0 34px; font-size: clamp(16px, 1.34vw, 24px); letter-spacing: .07em}
+.enter {
+  background: var(--gold);
+  color: var(--ink);
+  width: fit-content;
+  border-radius: 50px;
+  padding: 16px 28px;
+  gap: 26px;
+  font-weight: 600;
+}
+.enter:hover {background: var(--paper)}
+.reel {display: grid; grid-template-columns: repeat(4, min(11.25vw, 195px)); gap: 1.2vw}
+.reel a {display: grid; text-align: center; gap: 12px}
+.reel img {width: 100%; aspect-ratio: 4/3; object-fit: cover; opacity: .84}
+.reel [aria-current] {color: var(--gold)}
+.reel [aria-current] img {opacity: 1; outline: 2px solid; outline-offset: 4px}
+.reel a:hover img, .reel a:focus img {opacity: 1}
+dialog {background: var(--ink); color: inherit; width: min(460px, 92vw); padding: 28px; border: none}
+dialog::backdrop {background: #100e0caa}
+button {float: right; cursor: pointer; font-size: 28px; width: 44px; height: 44px; background: transparent; color: inherit; border: 0}
+h2 {font: 500 32px/1.45 var(--serif); margin-bottom: 20px}
+dl {display: grid; grid-template-columns: auto auto; gap: 8px; margin: 26px 0}
+dd {text-align: right; color: var(--gold)}
+@media (max-aspect-ratio: 11/10), (max-width: 840px) and (min-height: 600px) {
+  main {gap: 34svh; padding-bottom: 5svh}
+  .intro {flex-direction: column; align-items: flex-start; gap: 5svh}
+  .reel {width: 100%; grid-template-columns: repeat(4, 1fr); gap: 3vw}
+  .panorama {bottom: 30%}
+  .panorama::after {background: linear-gradient(#100e0cb8, transparent 25%, transparent 53%, #171512 100%)} /* taste-skill-ignore neutral photo scrim */
+  h1 {font-size: min(13vw, 9svh)}
+}
+@media (max-width: 640px) {
+  main {--edge: 5.5vw; padding-top: 14px}
+  .brand {font-size: 18px; gap: 8px}
+  .brand svg {width: 32px}
+  nav {gap: 15px; font-size: 14px}
+  nav a:nth-child(2) svg {display: none}
+  .reel {font-size: 14px}
+  .reel img {aspect-ratio: 1.28}
+  .title p {letter-spacing: 0; margin: 12px 0 22px}
+  .enter {padding: 12px 22px}
+  h1 {font-size: min(16vw, 9svh)}
+  .panorama {bottom: max(23%, calc(370px - 24svh))}
+}
+@media (max-width: 370px) {
+  .brand svg {display: none}
+  nav {gap: 10px}
+  dialog {padding: 16px}
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  main {padding-block: 10px 22px; gap: 60px; --edge: 3.5vw}
+  h1 {font-size: 8vw}
+  .title p {font-size: 14px; margin: 8px 0 16px}
+  .enter {padding: 9px 18px}
+  .reel {font-size: 13px; grid-template-columns: repeat(4, minmax(58px, 10vw)); gap: 1.7vw}
+  .reel a {gap: 6px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reveal {from {opacity: 0; transform: translateY(14px)}}
+  @keyframes focus {from {transform: scale(1.045)}}
+  .panorama img {animation: focus 1.8s ease-out}
+  header {animation: reveal .65s ease-out}
+  h1, .title p, .enter, .reel a {animation: reveal .65s ease-out backwards}
+  .title p, .reel a:nth-child(2) {animation-delay: .08s}
+  .enter, .reel a:nth-child(3) {animation-delay: .16s}
+  .reel a:nth-child(4) {animation-delay: .24s}
+  .reel img, .enter svg {transition: transform .3s, opacity .3s}
+  .enter:hover svg {transform: translateX(6px)}
+  .reel a:not([aria-current]):hover img {transform: translateY(-5px)}
+}
