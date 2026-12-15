@@ -1,0 +1,18 @@
+{
+  "name": "bupt-summer",
+  "private": true,
+  "version": "6.0.0",
+  "scripts": {
+    "build": "python -X utf8 game6.py",
+    "test": "node checkroutes.mjs",
+    "site": "python -X utf8 game6.py --site"
+  },
+  "dependencies": {
+    "three": "0.174.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "prettier": "3.5.3"
+  },
+  "type": "module"
+}

@@ -1,0 +1,51 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>北邮漫游 · 西土城</title>
+<style>
+*{box-sizing:border-box;user-select:none}body{margin:0;background:#142d3f;color:white;font:14px 'Microsoft YaHei',sans-serif;overflow:hidden}canvas{display:block}#world{position:fixed;inset:0;cursor:grab;touch-action:none}#world:active{cursor:grabbing}
+header,nav,footer,#map,#menu,#hint{position:fixed;box-shadow:0 5px 20px #00152122;background:#102638dd;border:1px solid #ffffff2c;border-radius:16px;backdrop-filter:blur(14px)}
+header{left:24px;top:24px;padding:15px 22px 14px;font-size:19px;letter-spacing:2px;font-weight:600}small{display:block;font:600 10px Arial;letter-spacing:2px;color:#91e1d4;margin-top:6px}nav{right:24px;top:24px;display:flex;padding:6px}button{color:white;background:transparent;border:none;font:inherit;padding:11px 15px;cursor:pointer;border-radius:10px}button:hover{background:#ffffff22}#go{background:#aff2d9;color:#102638;font-weight:bold}#map{bottom:24px;left:24px;padding:7px;border-radius:50%}#mini{border-radius:50%}footer{right:24px;bottom:24px;padding:14px 19px;font-size:12px;line-height:2;color:#dee9ed}b{color:#aff2d9;margin:0 5px 0 12px}b:first-child{margin-left:0}#menu{top:95px;right:24px;width:226px;padding:12px;max-height:65vh;overflow:auto}#menu button{display:block;text-align:left;width:100%}#menu strong{display:inline-block;color:#9ce6d0;width:38px;font-size:11px}#hint{left:50%;top:24px;transform:translateX(-50%);padding:11px 21px;font-size:13px;pointer-events:none}#loading{position:fixed;inset:0;display:grid;place-content:center;background:#122c40;font-size:20px;letter-spacing:3px;text-align:center}#credit{position:absolute;right:24px;bottom:5px;font-size:10px;text-shadow:0 1px 4px black}
+@media(max-width:900px){header,#hint,footer{display:none}nav{top:10px;right:10px}#menu{top:80px}#map{left:10px;bottom:20px}button{padding:10px}}
+#world{filter:saturate(1.045)}body:after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(20,23,49,.17) 100%);z-index:0}#hud{position:relative;z-index:1}#menu{width:276px;overflow:auto;padding-top:0}#menu button[hidden]{display:none}#menu button span{display:block;color:#a7cdd1;margin:5px 0 0 38px;font-size:11px}#menu input{position:sticky;top:0;color:white;font-size:15px;width:100%;padding:15px 12px;border:0;border-bottom:1px solid #81bdbd;background:#173548}#menu input::placeholder{color:#bad5df}#evidence{position:fixed;bottom:98px;right:24px;max-width:45%;padding:12px 18px;background:#122c40eb;color:#e8f4ed;border-radius:12px;line-height:1.65;font-size:13px}#hint{top:92px}@media(max-width:850px){#evidence{bottom:40px}}
+#climate{position:fixed;right:172px;top:88px;width:158px;background:#102638ef;border:1px solid #ffffff28;padding:6px;border-radius:16px;box-shadow:0 12px 38px #08162244;backdrop-filter:blur(16px);z-index:6}
+#climate button,#sun{display:flex;align-items:center;gap:9px}
+#climate button{width:100%;padding:12px}#climate button[aria-pressed=true]{background:#ffffff20;color:#9ff4e0}
+#climate small{margin:0 0 0 auto;opacity:.74}
+#sun i,#climate i{width:13px;height:13px;display:block;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff3d}
+@media(max-width:900px){#climate{top:70px;right:125px}}
+@media(max-width:480px){nav{font-size:12px;right:5px}nav button{padding:10px 7px}#sun i{display:none}}
+#settings,.heading,.row,.bottom{display:flex;align-items:center;justify-content:space-between}
+#settings{gap:6px}
+#prefs{width:min(420px,94vw);border:1px solid #ffffff38;border-radius:24px;padding:26px 28px 22px;background:linear-gradient(142deg,#193b4bf7,#0b1d2dfc 78%);color:#f5ffff;box-shadow:0 25px 80px #00142566;backdrop-filter:blur(22px);max-height:92dvh;overflow:auto}
+#prefs::backdrop{background:#05152766;backdrop-filter:blur(4px)}
+#prefs h2{font-size:24px;letter-spacing:1px;margin:6px 0 0}
+#prefs small{margin:0}#close{font:25px Arial;padding:4px 10px;line-height:28px;color:#c9dce4;background:#ffffff10;border-radius:50%}
+#prefs fieldset{border:0;margin:28px 0 20px;padding:0}
+#prefs legend,.row{padding:0;font-size:16px;font-weight:600}
+#prefs p,#prefs em{font:13px/1.6 'Microsoft YaHei',sans-serif;display:block;color:#b4ccd5;margin:6px 0 0}
+.levels{display:flex;background:#04131f77;border-radius:13px;padding:4px;margin-top:15px}
+.levels label{flex:1;position:relative;cursor:pointer}
+.levels input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.levels span{display:block;text-align:center;padding:10px 0;border-radius:10px;color:#c9dce4}
+.levels input:checked+span,#done{background:#adf0db;color:#0d3039;font-weight:600}
+.levels input:focus-visible+span{outline:2px solid white}
+.row{cursor:pointer;padding:18px 0;border-top:1px solid #ffffff1c;gap:10px}
+.row input{appearance:none;background:#506471;border-radius:24px;width:46px;height:26px;margin:0;cursor:pointer;flex-shrink:0}
+.row input:before{content:"";display:block;border-radius:50%;width:20px;height:20px;background:white;margin:3px;transition:transform .16s}
+.row input:checked{background:#92e5c9}.row input:checked:before{background:#123741;transform:translateX(20px)}
+.bottom{margin-top:10px}#done{padding:12px 26px}#reset{color:#b7d0db;padding-left:0}
+#close:hover,#done:hover{filter:brightness(1.12)}
+</style>
+<canvas id=world></canvas><div id=hud><header>北邮 · 西土城<small>BUPT　/　CAMPUS WALK</small></header>
+<nav><button id=bird>全景 M</button><button id=sun>晴天 ▾</button><button id=settings aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>设置</button><button id=go>地点 ↓</button></nav><div id=climate hidden></div><div id=menu hidden></div>
+<div id=map><canvas id=mini width=340 height=340 style="width:170px;height:170px"></canvas></div>
+<footer><b>W A S D</b> 移动 <b>Shift</b> 跑步 <b>拖动</b> 环视 <b>滚轮</b> 缩放 <b>G</b> 仰望 <b>H</b> 隐藏界面</footer><div id=credit>© OpenStreetMap contributors · ODbL</div><div id=evidence hidden></div><div id=hint></div></div>
+<dialog id=prefs aria-labelledby=prefTitle>
+<div class=heading><div><small>CAMPUS WALK　 /　 06</small><h2 id=prefTitle>漫游设置</h2></div><button id=close aria-label="关闭设置">×</button></div>
+<fieldset><legend>校园人流</legend><p>学生沿校园道路行走，雨天会撑伞。</p>
+<div class=levels><label><input type=radio name=density value="0"><span>无人</span></label><label><input type=radio name=density value="1"><span>稀疏</span></label><label><input type=radio name=density value="2"><span>日常</span></label><label><input type=radio name=density value="3"><span>热闹</span></label></div></fieldset>
+<label class=row><span>音乐喷泉<em>控制未来学习大楼前的喷泉水柱</em></span><input id=water type=checkbox role=switch></label>
+<label class=row><span>高清画面<em>提高渲染分辨率，可能影响流畅度</em></span><input id=quality type=checkbox role=switch></label>
+<div class=bottom><button id=reset>恢复默认</button><button id=done>返回校园</button></div>
+</dialog><div id=loading>正在载入西土城校区<small>BEIJING UNIVERSITY OF POSTS AND TELECOMMUNICATIONS</small></div>
+<!-- @LICENSE@ -->
+<script>window.routes=@ROUTES@;window.locationData=@INDEX@;window.jetData=@JETS@;const circles=@CIRCLES@,polys=@POLYS@,names=@NAMES@;window.onerror=(e)=>document.getElementById('loading').textContent='请开启浏览器硬件加速并刷新页面　'+e</script>
+<script type="application/octet-stream" id=asset>@DATA@</script><script>@SOURCE@</script></html>

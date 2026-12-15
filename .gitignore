@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+*.blend1
+*.exe
+work/play6.js
+work/show*.png
+work/v6*.png
+work/loop*.jpg
+work/view6.jpg
+work/test6.jpg
+outputs/v4/*
+!outputs/v4/.gitkeep
+outputs/v6/*

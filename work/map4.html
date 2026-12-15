@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>北邮西土城 · 地点核对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122f3c;font:15px/1.55 "Microsoft YaHei",sans-serif;display:grid;grid-template-columns:minmax(310px,27vw) 1fr;height:100dvh;background:#e5edf0}
+aside{background:white;display:flex;flex-direction:column;padding:22px;overflow:hidden}h1{font-size:22px;margin:4px 0}small{color:#57717a;letter-spacing:1px}p{font-size:13px;margin:6px 0 14px}input,select{border:1px solid #d0dade;padding:9px;font:inherit;border-radius:6px;color:inherit;width:100%;margin-bottom:8px}#list{overflow:auto;flex:1}button{border:0;text-align:left;background:none;font:inherit;color:inherit;cursor:pointer}#list button{padding:10px 7px;display:block;width:100%;border-bottom:1px solid #e7edf0}#list button:hover,.selected{background:#dcf3eb!important}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}span{font-size:12px;color:#54727a;display:block;margin-left:18px}main{position:relative;min-height:0;display:grid;place-items:center;overflow:hidden}#map{position:relative;height:min(100dvh,calc((100vw - max(310px,27vw))*1.3333));aspect-ratio:3/4;background:url(data:image/png;base64,@IMG@) center/cover}#map button{position:absolute;border-radius:50%;border:1px solid white;padding:0;width:10px;height:10px;transform:translate(-50%,-50%);box-shadow:0 1px 4px #1237}#map .active{outline:3px solid #fff;box-shadow:0 0 0 6px #103244;z-index:3;width:16px;height:16px}#info{position:absolute;bottom:12px;left:16px;background:#0e303eef;color:white;padding:14px 19px;border-radius:12px;max-width:min(95%,460px);font-size:14px;pointer-events:none}b{display:block;font-size:18px;color:#9be8ca}#n{position:absolute;top:16px;right:22px;font-weight:bold}#count{margin:5px 0}#credit{margin-top:8px;font-size:11px}a{color:inherit}
+@media(max-width:720px){body{display:flex;flex-direction:column-reverse}main{height:56dvh}aside{height:44dvh;padding:10px}aside p,aside small{display:none}h1{font-size:16px}#map{height:min(56dvh,133vw)}#info{font-size:11px;padding:6px 9px;bottom:4px}b{font-size:13px}}
+</style><aside><small>BUPT　/　XITUCHENG　04</small><h1>西土城校区 · 地点核对</h1><p>上北下南。点位采用入口、建筑中心或所属区域。校图为示意图，不能逐像素对齐。共址与位置示意项目不代表独立建筑。</p><input id=q placeholder="搜索楼名、商店或区域"><select id=filter><option value="">全部依据</option><option>照片参考</option><option>轮廓参考</option><option>共址</option><option>位置示意</option></select><small id=count></small><div id=list></div><div id=credit>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://welcome.bupt.edu.cn/info/1003/1172.htm">校方示意图</a> · 非导航地图</div></aside><main><div id=map></div><div id=n>↑ 北</div><div id=info></div></main>
+<script>
+const data=@ROWS@,colors={'照片参考':'#008462','轮廓参考':'#205ab6','共址':'#823a96','位置示意':'#ba500c'}
+const by=id=>document.getElementById(id)
+const norm=s=>s.replace(/学院风味餐厅|矮子食堂|矮食堂|红楼/g,"学苑风味餐厅").replace(/学生(\d+)号公寓/g,'学$1').replace(/二十九|十三|十二|十一|十|一|二|三|四|五|六|七|八|九/g,a=>({'二十九':29,'十三':13,'十二':12,'十一':11,'十':10,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9}[a])).toLowerCase()
+function redraw(){
+ let L=by('list'),M=by('map');L.replaceChildren();M.replaceChildren();by('info').textContent='请选择地点'
+ for(let [g,name,x,z,k,src,note] of data){
+ if(by('filter').value&&by('filter').value!==k)continue
+ if(!norm(g+name).includes(norm(by('q').value))&&!(g+name).includes(by('q').value))continue
+ let b=document.createElement('button'),m=document.createElement('button')
+ b.innerHTML='<i style="background:'+colors[k]+'"></i>'+name+'<span>'+g+' · '+k+'</span>'
+ m.style.cssText='background:'+colors[k]+';left:'+(50+(x-10)*100/645)+'%;top:'+(50+(z-140)*100/860)+'%';m.title=name;m.ariaLabel=name
+ L.append(b);M.append(m)
+ function select(){by('info').style.top=z>325?'12px':'auto';by('info').style.bottom=z>325?'auto':'12px';L.querySelector('.selected')?.classList.remove('selected');M.querySelector('.active')?.classList.remove('active');b.className='selected';m.className='active';by('info').innerHTML='<b>'+name+'</b>'+src+' · '+k+'<br>'+note}
+ b.onclick=select;m.onclick=()=>{select();b.scrollIntoView({block:'nearest'})}
+ }
+ by('count').textContent=L.children.length+' / '+data.length+' 个地点';L.firstChild?.click()
+}
+by('q').oninput=by('filter').onchange=redraw;redraw();[...by('map').children].find(m=>m.title==='音乐喷泉')?.click()
+</script></html>
