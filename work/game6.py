@@ -39,6 +39,15 @@ for key, file in [
 
 if online:
     # Serve the compressed mesh separately. The JS runs only after decompression.
+    text = text.replace('<title>北邮漫游 · 西土城</title>', '''<title>北邮之夏 · BUPT Summer | 西土城校区 3D 漫游</title>
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<meta name="description" content="从西门走到教三，逛一逛北京邮电大学西土城校区。探索 111 个地点，在晴雨、飘雪、晚霞与星空之间切换。">
+<meta property="og:title" content="北邮之夏 · BUPT Summer">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://li-guoyu-bupt.github.io/BUPT-Summer/">
+<meta property="og:description" content="从西门走到教三，在浏览器里重游北京邮电大学西土城校区。">
+<meta property="og:image" content="https://li-guoyu-bupt.github.io/BUPT-Summer/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">''')
     loader = (root/"loader.html").read_text(encoding="utf8")
     text = text.replace('<script type="application/octet-stream" id=asset>@DATA@</script><script>', loader)
     text = text.replace('</script></html>', '</script><script>startCampus()</script></html>')
