@@ -12,7 +12,7 @@ with sync_playwright() as w:
         .panorama img {width: 131%; object-position: center 45%}
         .panorama::after {background: linear-gradient(90deg,#120f0efa, #120f0ec7 24%, transparent 57%),
                             linear-gradient(0deg,#100e0c55,transparent 32%)}
-        .reel, nav {display: none}
+        .reel, nav, .real {display: none}
         .brand {font-size: 47px; gap: 24px}
         .brand svg {width: 80px}
         h1 {font-size: 160px}

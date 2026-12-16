@@ -39,10 +39,11 @@
     <div class="title">
       <h1>北邮之夏</h1>
       <p>北京邮电大学西土城校区 · 3D 漫游</p>
-      <a class="enter" href="walk.html?scene=gate">
-        <span aria-live="polite">从西门出发</span>
+      <div class="launch"><a class="enter" href="walk.html?style=classic&amp;scene=gate">
+        <span aria-live="polite">经典 · 西门</span>
         <svg width="32" height="22" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 11h29m-9-9 9 9-9 9"/></svg>
       </a>
+      <a class="real" href="walk.html?scene=gate&amp;style=real">写实漫游</a></div>
     </div>
     <div class="reel" aria-label="选择出发地点" role="group">
       <a href="walk.html?scene=gate" aria-current="true" data-place="西门"><img src="gate.jpg" alt="西门">西门晚霞</a>
@@ -61,6 +62,7 @@
     <dt>环视 / 缩放</dt><dd>拖动 / 滚轮</dd>
     <dt>天气与时段</dt><dd>数字键 1 – 5</dd>
     <dt>仰望 / 全景</dt><dd>G / M</dd>
+    <dt>经典 / 写实</dt><dd>R 或设置</dd>
     <dt>隐藏界面</dt><dd>H</dd>
   </dl>
   <p>在手机上按住「前进」行走，拖动画面转向。打开「地点」可搜索楼名，直接跳转。</p>
@@ -76,8 +78,9 @@
       if (scene.hasAttribute("aria-current")) return;
       for (const link of scenes) link.removeAttribute("aria-current");
       scene.setAttribute("aria-current", "true");
-      start.href = scene.href;
-      start.querySelector("span").textContent = "从" + scene.dataset.place + "出发";
+      start.href = scene.href.replace("?scene=", "?style=classic&scene=");
+      document.querySelector(".real").href = scene.href + "&style=real";
+      start.querySelector("span").textContent = "经典 · " + scene.dataset.place;
       view.src = scene.querySelector("img").src;
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches && view.animate) {
         view.animate([{opacity: .5}, {opacity: 1}], {duration: 450});

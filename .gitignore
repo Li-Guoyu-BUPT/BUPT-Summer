@@ -12,3 +12,5 @@ work/test6.jpg
 outputs/v4/*
 !outputs/v4/.gitkeep
 outputs/v6/*
+
+outputs/v7/*

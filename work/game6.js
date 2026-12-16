@@ -1,3 +1,5 @@
+import { grove } from "./grove7.js";
+import materials from "./materials7.json";
 import { campusLife } from "./students6.js";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -41,6 +43,35 @@ sh.normalBias = 0.035;
 sh.radius = 1.55;
 sh.camera.updateProjectionMatrix();
 const wx = { mode: { value: 0 }, clockW: { value: 0 }, evening: { value: 0 } };
+const maps = new T.TextureLoader();
+const loadMap = (url, srgb) => {
+  const t = maps.load(url);
+  t.wrapS = T.RepeatWrapping;
+  if (srgb) t.colorSpace = T.SRGBColorSpace;
+  else {
+    t.wrapT = T.RepeatWrapping;
+    t.anisotropy = 4;
+  }
+  return { value: t };
+};
+const finish = {
+  realism: { value: 0 },
+  skyDay: loadMap(materials.day, true),
+  skyLate: loadMap(materials.dusk, true),
+  tiles: loadMap(materials.detail, false),
+};
+Object.assign(wx, finish);
+const panorama = `
+uniform float realism;
+uniform sampler2D skyDay,skyLate,tiles;
+vec3 panoramaAt(vec3 d,float m){
+  vec2 coord=vec2(.5+atan(d.z,d.x)*.15915494,.5+asin(max(.015,min(1.,d.y)))*.31830989);
+  vec3 clr=texture2D(skyDay,coord).rgb;
+  if(m==3.)clr=texture2D(skyLate,coord).rgb*vec3(.95,.72,.66);
+  if(m==1.||m==2.)clr=mix(vec3(.25,.31,.39),vec3(dot(clr,vec3(.27,.59,.14))),.39)*(m==1.?.67:1.37);
+  if(m==4.)clr*=vec3(.046,.076,.17);
+  return clr;
+}`;
 const sky = new T.Mesh(
   new T.SphereGeometry(2200, 48, 32),
   new T.ShaderMaterial({
@@ -49,7 +80,9 @@ const sky = new T.Mesh(
     uniforms: wx,
     vertexShader:
       "varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
-    fragmentShader: `
+    fragmentShader:
+      panorama +
+      `
 varying vec3 d;
 uniform float mode,clockW,evening;
 float rnd(vec2 p){vec3 q=fract(p.xyx*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -99,6 +132,10 @@ void main(){
    c=mix(c,cloud,smoothstep(.45,.65,f)*smoothstep(.02,.16,y)*.94);
    c+=vec3(1.,.72,.32)*(pow(s,45.)*.56+pow(s,1200.)*1.6+smoothstep(.9994,.9996,s)*4.);
   }
+ }
+ if(realism>.5&&mode!=4.){
+  vec3 photo=panoramaAt(n,mode);
+  c=mix(c,photo,smoothstep(-.20,.035,n.y)*(.81+.17*smoothstep(.02,.28,n.y)));
  }
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
@@ -453,6 +490,17 @@ let running = false,
   amount = 2,
   life;
 function applySettings(opt) {
+  finish.realism.value = +(opt.real === true);
+  prefs.querySelector(
+    "input[value=" + (opt.real ? "real" : "classic") + "]",
+  ).checked = true;
+  canvas.style.filter = opt.real ? "none" : "";
+  const address = new URL(location.href);
+  if (address.searchParams.has("style") && /^https?:$/.test(address.protocol)) {
+    address.searchParams.set("style", opt.real ? "real" : "classic");
+    history.replaceState(null, "", address);
+  }
+  sh.radius = opt.real ? 2.05 : 1.55;
   running = opt.water === true;
   high = opt.high === true;
   amount = [0, 1, 2, 3].includes(opt.amount) ? opt.amount : 2;
@@ -463,7 +511,12 @@ function applySettings(opt) {
   try {
     localStorage.setItem(
       "bupt.options.v6",
-      JSON.stringify({ water: running, high, amount }),
+      JSON.stringify({
+        water: running,
+        high,
+        amount,
+        real: !!finish.realism.value,
+      }),
     );
   } catch {}
 }
@@ -471,7 +524,11 @@ let saved;
 try {
   saved = JSON.parse(localStorage.getItem("bupt.options.v6"));
 } catch {}
-applySettings(saved || {});
+const styleParam = new URLSearchParams(location.search).get("style");
+applySettings({
+  ...saved,
+  real: styleParam ? styleParam === "real" : saved?.real === true,
+});
 $("settings").onclick = () => {
   $("menu").hidden = $("climate").hidden = true;
   for (const k in keys) keys[k] = false;
@@ -482,6 +539,7 @@ $("reset").onclick = () => applySettings({});
 prefs.onchange = () =>
   applySettings({
     water: $("water").checked,
+    real: prefs.querySelector("input[value=real]").checked,
     high: $("quality").checked,
     amount: Number(prefs.querySelector("input[name=density]:checked").value),
   });
@@ -525,7 +583,7 @@ const quick = {
   红楼商业街: [51, -104, -1.68],
   综合食堂: [-158, -111, 1.56],
   物美: [0, -106, -2.08],
-  体育馆侧梯: [112, 81, 1.57],
+  体育馆侧梯: [135.5, 65, Math.PI],
   主楼台阶: [3, 176, 1.57],
   学苑风味餐厅: [63, -69, -1.82],
   音乐喷泉: [-34, 181, 1.52],
@@ -767,6 +825,9 @@ document.addEventListener("pointerdown", (e) => {
 });
 function atmosphere(t) {
   const i = wx.mode.value;
+  const real = finish.realism.value;
+  hemi.intensity = modes[i][4] * (real ? [1.12, 1.08, 1.05, 1.08, 1.08][i] : 1);
+  light.intensity = modes[i][6] * (real ? [0.91, 0.75, 0.83, 0.87, 1][i] : 1);
   wx.clockW.value = t * 0.001;
   scene.fog.density = over ? 0.00025 : modes[i][8];
   rain.visible = !over && i === 1;
@@ -785,6 +846,13 @@ window.onkeydown = (e) => {
   if (e.repeat) return;
   if (e.code == "Escape") $("climate").hidden = true;
   if (/^[1-5]$/.test(e.key)) weather(+e.key - 1);
+  if (e.code === "KeyR")
+    applySettings({
+      water: running,
+      high,
+      amount,
+      real: !finish.realism.value,
+    });
   if (e.code === "KeyG") lookSky();
   if (e.code == "KeyM") setOver(!over);
   if (e.code == "KeyH") $("hud").hidden = !$("hud").hidden;
@@ -2410,7 +2478,12 @@ function catalog(o) {
       h = a[u + 1];
     if (
       h < 0.02 ||
-      h > (o.name.startsWith("WalkSteps") ? 5 : 0.49) ||
+      h >
+        (o.name.startsWith("WalkSteps")
+          ? 5
+          : o.name.includes("未来学习大楼")
+            ? 1.9
+            : 0.49) ||
       h !== a[v + 1] ||
       h !== a[w + 1]
     )
@@ -2422,6 +2495,7 @@ function catalog(o) {
       d = a[w],
       e = a[w + 2],
       tri = [x, z, b, c, d, e, h];
+    if (Math.abs((b - x) * (e - z) - (c - z) * (d - x)) < 1e-7) continue;
     for (
       let j = Math.floor(Math.min(x, b, d) / 12);
       j <= Math.floor(Math.max(x, b, d) / 12);
@@ -2503,6 +2577,7 @@ const grain = grainMap(),
   occ = occlusionMap();
 function polish(m) {
   m.onBeforeCompile = (s) => {
+    Object.assign(s.uniforms, finish);
     s.uniforms.mode = wx.mode;
     s.uniforms.clockW = wx.clockW;
     s.uniforms.pools = { value: pools };
@@ -2510,13 +2585,14 @@ function polish(m) {
     s.uniforms.aoGround = { value: occ };
     s.uniforms.dusk = sky.material.uniforms.evening;
     s.vertexShader =
-      "varying vec3 posW; varying vec3 norW;\n" +
+      "attribute float _surface; varying float kindW; varying vec3 posW; varying vec3 norW;\n" +
       s.vertexShader.replace(
         "#include <worldpos_vertex>",
-        "#include <worldpos_vertex>\nposW=(modelMatrix*vec4(transformed,1.)).xyz; norW=normalize(mat3(modelMatrix)*objectNormal);",
+        "#include <worldpos_vertex>\nkindW=_surface;posW=(modelMatrix*vec4(transformed,1.)).xyz; norW=normalize(mat3(modelMatrix)*objectNormal);",
       );
     s.fragmentShader =
-      `varying vec3 posW;
+      panorama +
+      `varying float kindW; varying vec3 posW;
  varying vec3 norW;
  uniform sampler2D sand;
  uniform sampler2D aoGround;
@@ -2538,6 +2614,7 @@ function polish(m) {
  float farFade=1.-smoothstep(60.,210.,length(posW-cameraPosition));
  bool wall=abs(Nw.y)<.08;
  bool windowPane=wall&&base.b>base.r*1.19&&base.b>base.g*1.065&&base.r<.175&&base.g>.038&&base.b<.51;
+ if(realism>.5)windowPane=abs(kindW-1.)<.1;
  bool green=base.g>base.r*1.05&&base.g>base.b*1.3;
  vec2 uv=wall?vec2(dot(posW.xz,vec2(-Nw.z,Nw.x)),hgt):posW.xz;
  float fine=grainAt(uv*74.)*(1.-smoothstep(8.,25.,length(cameraPosition-posW))),medium=grainAt(uv*9.2),stone=grainAt(uv*1.7),macro=grainAt(uv*.17);
@@ -2556,6 +2633,20 @@ function polish(m) {
  }else if(!wall&&hgt<.32&&base.r>.15&&base.g>.15&&base.b>.1){
     if(base.r>.38){vec2 tile=uv/vec2(.92,.58);variation+=grainAt(floor(tile)+.5)*.13*farFade-.45*pavement(tile,.011);}
     else {variation+=fine*.35+medium*.18+stone*.11;diffuseColor.rgb*=vec3(.74,.79,.83);}
+ }
+ if(realism>.5){
+  vec3 detail=texture2D(tiles,uv*.255).rgb-.5;
+  vec3 broad=texture2D(tiles,uv.yx*.071).rgb-.5;
+  if(abs(kindW-3.)<.1||green){
+    variation+=detail.b*1.48+broad.b*.64;
+    diffuseColor.rgb*=vec3(.84,.82,.73);
+  }else if(abs(kindW-2.)<.1){
+    variation+=detail.g*1.25+broad.r*.55;
+    diffuseColor.rgb*=vec3(.71,.75,.79);
+  }else if(!windowPane){
+    variation+=detail.r*(wall?.36:.72)+broad.r*.27;
+    if(wall)diffuseColor.rgb*=.78+.22*smoothstep(.1,1.1,hgt+detail.r*.55);
+  }
  }
  diffuseColor.rgb*=max(.28,1.+variation);
  if(hgt<.6)diffuseColor.rgb*=texture2D(aoGround,(posW.xz*2.5+vec2(768.,800.))/vec2(1536.,2304.)).r;
@@ -2582,10 +2673,25 @@ function polish(m) {
   if(mode==4.)skyTint*=vec3(.043,.067,.14);
  if(mode==1.||mode==2.)skyTint=mix(skyTint,vec3(.29,.36,.43),.73);
  float horizon=smoothstep(.015,.09,ref.y-.12-.09*grainAt(ref.xz*22.0)-.06*grainAt(ref.xz*70.));
+  if(realism>.5)skyTint=panoramaAt(ref,mode);
   vec3 mirror=mix(vec3(.034,.069,.062)*(1.+cl),skyTint,horizon);
   float room=grainAt(floor(uv/vec2(3.3,3.5))+.5);
   float lit=step(.139,room)*(.55+room)*(.85+.15*cos(hgt*1.86))*(.91+.09*sin(uv.x*10.));
-  outgoingLight=mix(outgoingLight,mirror,.29+fres*.41)+lit*(mode==4.?1.12:dusk*.66)*vec3(.91,.534,.19)*(.36+.64*farFade);
+  if(realism>.5){
+    float shade=step(.35+room*.55,fract(hgt/3.45));
+    float blinds=shade*(.7+.3*sin(hgt*64.)*farFade);
+    outgoingLight=outgoingLight*(.41+.33*blinds)+vec3(.022,.028,.031)*blinds;
+    mirror*=.88+.21*room;
+    lit*=.78+.17*shade;
+  }
+  outgoingLight=mix(outgoingLight,mirror,(realism>.5?.48:.29)+fres*.41)+lit*(mode==4.?1.12:dusk*.66)*vec3(.91,.534,.19)*(.36+.64*farFade);
+ }
+ if(realism>.5){
+    vec3 v=normalize(posW-cameraPosition);
+    if(abs(kindW-6.)<.1)outgoingLight=mix(outgoingLight,panoramaAt(reflect(v,Nw),mode),.23);
+    if(mode>=3.&&abs(kindW-5.)<.1)outgoingLight+=vec3(1.,.62,.26);
+    if(mode==1.&&Nw.y>.55&&!green)outgoingLight+=panoramaAt(reflect(v,Nw),mode)*(.12+.52*pow(1.-abs(dot(v,Nw)),2.));
+    outgoingLight*=mix(vec3(.88,.94,1.01),vec3(1.04,1.,.94),smoothstep(.03,.55,outgoingLight.g));
  }
  if(mode==1.&&Nw.y>.55){
   float wet=clamp(.44+macro*.8+stone*.25,0.,1.);
@@ -2617,6 +2723,34 @@ function polish(m) {
   };
 }
 
+let foliage;
+const buildings = [];
+function detail() {
+  foliage(wx.mode.value, over);
+  const opening =
+    (1 - T.MathUtils.smoothstep(Math.hypot(P.x + 231, P.z - 191), 7, 17)) *
+    3.63;
+  for (const o of buildings) {
+    if (o.name === "GateRight" || o.name === "GateLeft") {
+      const offset = (o.name === "GateRight" ? 1 : -1) * opening;
+      o.position.set(0.039 * offset, 0, 0.99924 * offset);
+    }
+    const d = o.geometry.boundingBox.distanceToPoint(cam.position);
+    const lod = o.userData.lods;
+    o.geometry.setDrawRange(
+      0,
+      over
+        ? lod[1]
+        : d > 340
+          ? lod[2]
+          : d > 135
+            ? lod[1]
+            : d > 55
+              ? lod[0]
+              : Infinity,
+    );
+  }
+}
 let prev = performance.now();
 function frame(t) {
   let dt = Math.min(0.065, (t - prev) * 0.001);
@@ -2712,42 +2846,51 @@ function frame(t) {
   life.update(dt, amount, wx.mode.value === 1, over);
   atmosphere(t);
   jets(t);
+  detail();
   r.render(scene, cam);
   requestAnimationFrame(frame);
 }
-let raw = atob($("asset").textContent),
-  bytes = new Uint8Array(raw.length);
-for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
-raw = null;
-$("asset").remove();
-new GLTFLoader().parse(
-  bytes.buffer,
-  "",
-  (g) => {
-    scene.add(g.scene);
-    g.scene.traverse((o) => {
-      if (o.isMesh) {
-        o.castShadow = o.receiveShadow = true;
-        addLamps(o);
-        polish(o.material);
-        if (o.name.startsWith("Surroundings")) surroundings.push(o);
-        else catalog(o);
-      }
-    });
-    life = campusLife(scene, window.routes, floorAt, P, cam);
-    if (opening) {
-      const [name] = opening;
-      chosen = records.find((row) => row[1] === name);
-      jump([name, ...quick[name]]);
-      if (name === "西门") {
-        pitch = -0.071;
-        zoom = 6.5;
-      }
-    } else jump(dest[0]);
-    $("loading").remove();
-    requestAnimationFrame(frame);
-  },
-  (e) => {
-    $("loading").textContent = e.message;
-  },
-);
+async function start() {
+  let buf = window.campusBytes;
+  delete window.campusBytes;
+  if (!buf) {
+    const asset = $("asset");
+    const raw = atob(asset.textContent);
+    asset.remove();
+    const data = new Uint8Array(raw.length);
+    for (let i = 0; i < data.length; i++) data[i] = raw.charCodeAt(i);
+    buf = await new Response(
+      new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip")),
+    ).arrayBuffer();
+  }
+  const g = await new GLTFLoader().parseAsync(buf, "");
+  foliage = grove(scene, cam);
+  scene.add(g.scene);
+  g.scene.traverse((o) => {
+    if (o.isMesh) {
+      o.castShadow = o.receiveShadow = true;
+      buildings.push(o);
+      o.geometry.computeBoundingBox();
+      addLamps(o);
+      polish(o.material);
+      if (o.name.startsWith("Surroundings")) surroundings.push(o);
+      else if (!o.name.startsWith("Gate")) catalog(o);
+    }
+  });
+  life = campusLife(scene, window.routes, floorAt, P, cam);
+  if (opening) {
+    const [name] = opening;
+    chosen = records.find((row) => row[1] === name);
+    jump([name, ...quick[name]]);
+    if (name === "西门") {
+      pitch = -0.071;
+      zoom = 6.5;
+    }
+  } else jump(dest[0]);
+  $("loading").remove();
+  requestAnimationFrame(frame);
+}
+start().catch((err) => {
+  console.error(err);
+  $("loading").textContent = "校园载入失败 · " + err.message;
+});

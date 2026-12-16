@@ -1,7 +1,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image
-o=Path('outputs/v6')
+o=Path('outputs/v7')
 game=o/'北邮漫游.html'
 with sync_playwright() as w:
  b=w.chromium.launch(channel='chrome',args=['--enable-unsafe-swiftshader'])

@@ -1,29 +1,23 @@
 """Build the offline edition by default and the GitHub Pages edition with --site."""
 import base64
-import gzip
 import json
 from pathlib import Path
 import subprocess
 import sys
 
 root = Path(__file__).resolve().parent
-out = root.parent / "outputs" / "v6"
+out = root.parent / "outputs" / "v7"
 site = root.parent / "docs"
 out.mkdir(parents=True, exist_ok=True)
-glb = out / "campus.glb"
-packed = site / "campus.bin"
-if not glb.exists():
-    glb.write_bytes(gzip.decompress(packed.read_bytes()))
+packed = site / "campus7.bin"
 online = "--site" in sys.argv
-if online:
-    packed.write_bytes(gzip.compress(glb.read_bytes(), compresslevel=7, mtime=0))
 subprocess.run(["node", "-e", """
 require("esbuild").buildSync({
     entryPoints:["game6.js"], bundle:true, minify:true, outfile:"play6.js"
 })
 """], cwd=root, check=True)
 text = (root / "game6.html").read_text(encoding="utf8")
-trees = json.loads((root / "trees4.json").read_text())
+trees = [(x,-z) for k,x,_,z,*_ in json.loads((root / "plants7.json").read_text()) if k<2]
 circles = [[round(x,2),round(-y,2),.38] for x,y in trees]
 for d in [-10.15,-5.15,5.15,10.15]:
     for y in (0,3):
@@ -54,5 +48,5 @@ if online:
     (site / "walk.html").write_text(text,encoding="utf8")
     (site / ".nojekyll").touch()
 else:
-    asset = base64.b64encode(glb.read_bytes()).decode()
+    asset = base64.b64encode(packed.read_bytes()).decode()
     (out / "北邮漫游.html").write_text(text.replace("@DATA@",asset),encoding="utf8")

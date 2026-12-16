@@ -50,6 +50,14 @@ h1 {font: 500 clamp(76px, 8.6vw, 200px)/1.12 var(--serif); margin-left: -.04em}
   font-weight: 600;
 }
 .enter:hover {background: var(--paper)}
+.launch {display:flex; flex-wrap:wrap; gap:12px}
+.real {display:flex; align-items:center; border:1px solid #ffffffa6; background:#1a1a1a66; border-radius:50px; padding:10px 24px; font-weight:600}
+.real:hover {background:var(--paper);color:var(--ink)}
+@media(max-width:560px), (max-height:580px) {
+  .launch {gap:8px;font-size:14px}
+  .launch .enter {gap:10px;padding-inline:15px}
+  .launch .real {padding-inline:14px}
+}
 .reel {display: grid; grid-template-columns: repeat(4, min(11.25vw, 195px)); gap: 1.2vw}
 .reel a {display: grid; text-align: center; gap: 12px}
 .reel img {width: 100%; aspect-ratio: 4/3; object-fit: cover; opacity: .84}

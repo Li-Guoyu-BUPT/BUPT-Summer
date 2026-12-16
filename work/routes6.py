@@ -5,7 +5,7 @@ from pathlib import Path
 import json, math
 exec(Path('work/data.py').read_text(encoding='utf8'))
 border,*walls=json.loads(Path('work/collision4.json').read_text())
-trees=json.loads(Path('work/trees4.json').read_text())
+trees=[(x,-z) for k,x,_,z,*_ in json.loads(Path('work/plants7.json').read_text()) if k<2]
 avoid=[Polygon(p).buffer(1.31) for p in walls]+[Point(x,-y).buffer(1.42) for x,y in trees]
 for d in [-10.15,-5.15,5.15,10.15]:
  for y in (0,3):

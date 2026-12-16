@@ -16,6 +16,16 @@
   <a href="https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=night"><img width="32%" alt="广场星夜 · 前往时光广场" src="docs/start-night.jpg"></a>
 </p>
 
+## 同一个西门，两种画风
+
+从首页选择「经典」或[写实漫游](https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=gate&style=real)。走到想看的地方，按 <kbd>R</kbd>，或者打开「设置 → 画面风格」。镜头停在原地，天气、学生和正在运行的喷泉都保留。
+
+| [经典 · 西门晚霞](https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=gate&style=classic) | [写实 · 西门晚霞](https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=gate&style=real) |
+| :---: | :---: |
+| ![经典模式实机画面](docs/gate.jpg) | ![写实模式实机画面](docs/photo7.jpg) |
+
+两种模式共用 V7 全校室外模型。写实模式使用实景天空、路面纹理和玻璃反射，保留原有角色。实时画面会按距离简化植被、细部和光影，和 Blender Cycles 离线影片有差异。
+
 ## 等一场雨，或是一次日落
 
 下雨时，路过的同学会撑起伞。按 <kbd>4</kbd>，在校训石旁看晚霞。等不及天黑，可以按 <kbd>5</kbd> 切到银河夜，再按 <kbd>G</kbd> 抬头。
@@ -24,15 +34,16 @@
 
 ## 操作指南
 
-[在线版](https://li-guoyu-bupt.github.io/BUPT-Summer/) 推荐使用支持 WebGL 2 的桌面 Chrome 或 Edge。选好起点再点出发，首次进入需加载约 10 MB 的模型。手机上可按住「前进」行走，拖动画面转向。
+[在线版](https://li-guoyu-bupt.github.io/BUPT-Summer/) 推荐使用支持 WebGL 2 的桌面 Chrome 或 Edge。选好起点再点出发，首次进入需加载约 20.5 MB 的模型。手机上可按住「前进」行走，拖动画面转向。
 
-[下载离线试玩包](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest/download/BUPT-Summer-v6-play.zip)，解压后双击 **北邮漫游.html**，无需安装或联网。
+[下载离线试玩包](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest/download/BUPT-Summer-v7-play.zip)，解压后双击 **北邮漫游.html**，无需安装或联网。
 
 | 动作 | 电脑操作 |
 | --- | --- |
 | 行走、跑步 | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> 移动，按住 <kbd>Shift</kbd> 加速 |
 | 环视、缩放 | 拖动鼠标，滚动滚轮 |
 | 切换天气与时段 | <kbd>1</kbd> 晴天　<kbd>2</kbd> 雨天　<kbd>3</kbd> 雪天　<kbd>4</kbd> 傍晚　<kbd>5</kbd> 银河夜 |
+| 切换画风 | <kbd>R</kbd> 经典 / 写实 |
 | 切换视角 | <kbd>G</kbd> 仰望　<kbd>M</kbd> 全景　<kbd>H</kbd> 隐藏界面 |
 
 **找一栋楼**　打开「地点」，用楼名、简称或地标搜索 111 个地点条目。试试「教三楼」「体育馆侧梯」或「音乐喷泉」。跳转后还能查看建模依据。
@@ -67,7 +78,7 @@ npm run site --prefix work
 python -m http.server 8000 --directory docs
 ~~~
 
-访问 http://localhost:8000/ 预览网页，或直接打开 `outputs/v6/北邮漫游.html` 体验离线版。Windows 用户可选运行 `./work/launcher6.ps1` 生成未签名的启动器。启动器将内嵌网页解压到临时目录，再调用系统浏览器。
+访问 http://localhost:8000/ 预览网页，或直接打开 `outputs/v7/北邮漫游.html` 体验离线版。Windows 用户可选运行 `./work/launcher6.ps1` 生成未签名的启动器。启动器将内嵌网页解压到临时目录，再调用系统浏览器。
 
 | 文件 | 用途 |
 | --- | --- |
@@ -75,7 +86,7 @@ python -m http.server 8000 --directory docs
 | [game6.html](work/game6.html) · [game6.js](work/game6.js) | 漫游界面、视角、天气、喷泉与碰撞 |
 | [routes6.py](work/routes6.py) · [students6.js](work/students6.js) | 可行走路网、选路和步态 |
 | [checkroutes.mjs](work/checkroutes.mjs) · [test6.py](work/test6.py) · [test_site.py](work/test_site.py) | 路线、离线版与网页交互测试 |
-| [build4.py](work/build4.py) · [模型重建](docs/build.md) | 生成 V6 沿用的校园场景 |
+| [export7.py](work/export7.py) · [grove7.js](work/grove7.js) · [构建说明](docs/build.md) | V7 校园模型、分级细节与植被 |
 | [cover.py](work/cover.py) · [loop6.py](work/loop6.py) | 生成本页封面、场景入口与实机动图 |
 
 </details>
@@ -86,4 +97,4 @@ python -m http.server 8000 --directory docs
 
 这是个人制作的校园室外场景，未获校方认证。建筑高度、部分立面和台阶尺寸仍有估计。银河、路灯效果与天气为艺术化表达。请勿将模型用于导航或测绘。
 
-地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，源自 [Geofabrik 北京提取数据](https://download.geofabrik.de/asia/china/beijing.html)，地图和衍生数据库遵循 ODbL 1.0。Esri World Imagery 仅供目视参考。外部实拍照片、视频和字体文件未随包分发。[Three.js 采用 MIT 许可](work/three-LICENSE.txt)。原创代码与美术尚未指定对外许可。
+写实模式的天空和地表素材来自 [Poly Haven](docs/build.md#素材)，采用 CC0。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，源自 [Geofabrik 北京提取数据](https://download.geofabrik.de/asia/china/beijing.html)，地图和衍生数据库遵循 ODbL 1.0。Esri World Imagery 仅供目视参考。外部实拍照片、视频和字体文件未随包分发。[Three.js 采用 MIT 许可](work/three-LICENSE.txt)。原创代码与美术尚未指定对外许可。

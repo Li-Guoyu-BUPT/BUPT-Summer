@@ -20,13 +20,13 @@ Choose a starting point below to enter the scene directly.
 
 ## Controls
 
-On the web start screen, pick a scene and press the gold button. The first visit loads about 10 MB of model data. On touch screens, hold **前进** to walk and drag to turn.
+Pick a starting point, then select **经典** (Classic) or [**写实漫游** (Realistic)](https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=gate&style=real). Press **R** or use **设置 → 画面风格** to switch in place. Both modes share the full V7 outdoor campus, movement, weather and students. The real-time shader uses [Poly Haven CC0 skies and textures](build.md#素材) with simplified reflections and foliage. The first visit loads about 20.5 MB of model data. On touch screens, hold **前进** to walk and drag to turn.
 
 Use **WASD** to walk, **Shift** to run, drag to look around and scroll to zoom. Press **1–5** to switch between sunshine, rain, snow, sunset and a starry night. Press **G** to look up, **M** for an aerial view and **H** to hide the interface. Under **设置** you can change crowd density, enable the fountain and turn on high resolution.
 
 ## Build
 
-From the repository root, with Node.js, npm and Python 3 installed, run the commands below. Open `outputs/v6/北邮漫游.html` in a desktop browser with WebGL 2 enabled.
+From the repository root, with Node.js, npm and Python 3 installed, run the commands below. Open `outputs/v7/北邮漫游.html` in a desktop browser with WebGL 2 enabled.
 
 ~~~sh
 npm ci --prefix work

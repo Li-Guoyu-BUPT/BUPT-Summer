@@ -19,7 +19,7 @@ async function startCampus(){
  const fail = () => {stage.textContent="载入失败。请用支持 WebGL 2 的新版浏览器刷新，或下载离线版。"}
  window.onerror=fail
  try {
-  const response=await fetch("campus.bin")
+  const response=await fetch("campus7.bin")
   if(!response.ok)throw Error("Model unavailable")
   const size=Number(response.headers.get("content-length"))
   let received=0
@@ -33,13 +33,7 @@ async function startCampus(){
   stage.textContent="正在布置校园与行人…"
   meter.value=1
   await new Promise(resolve=>setTimeout(resolve,30))
-  const asset=document.createElement("script")
-  asset.type="application/octet-stream"
-  asset.id="asset"
-  const pieces=[]
-  for(let i=0;i<bytes.length;i+=24576) pieces.push(btoa(String.fromCharCode(...bytes.subarray(i,i+24576))))
-  asset.textContent=pieces.join("")
-  document.body.append(asset)
+  window.campusBytes=bytes.buffer
   const run=document.createElement("script")
   run.textContent=document.getElementById("engine").textContent
   document.body.append(run)

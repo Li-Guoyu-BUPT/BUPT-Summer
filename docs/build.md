@@ -2,7 +2,7 @@
 
 ## 在线版
 
-仓库包含压缩模型 docs/campus.bin。常规构建会解压到 outputs/v6/campus.glb。若已生成新的 GLB，请把它放在这个位置再构建。
+两种画风共用压缩模型 `docs/campus7.bin`、植被 `work/plants7.json` 与材质 `work/materials7.json`。构建网页和离线包无需安装 Blender。
 
 ~~~sh
 npm ci --prefix work
@@ -12,11 +12,33 @@ npm run site --prefix work
 python -m http.server 8000 --directory docs
 ~~~
 
-在线版由 docs 目录提供，在浏览器访问 http://localhost:8000/ 即可预览。离线版直接打开 outputs/v6/北邮漫游.html。
+在线版由 docs 目录提供，在浏览器访问 http://localhost:8000/ 即可预览。离线版直接打开 outputs/v7/北邮漫游.html。
 
-首页是手写的 `docs/index.html` 和 `docs/summer.css`。在线构建会更新 `docs/walk.html` 和 `docs/campus.bin`，请在 `work/game6.html`、`work/loader.html` 和 `work/game6.js` 修改漫游界面。直接打开 `/walk.html` 会从西门开始，沿用上次保存的天气。链接参数 `?scene=gate`、`street`、`snow`、`night` 可指定起点与天气。
+首页是手写的 `docs/index.html` 和 `docs/summer.css`。在线构建会更新 `docs/walk.html`，请在 `work/game6.html`、`work/loader.html` 和 `work/game6.js` 修改漫游界面。直接打开 `/walk.html` 会从西门开始，沿用上次保存的天气。链接参数 `?scene=gate`、`street`、`snow`、`night` 可指定起点与天气。
 
-## 重建场景
+附加参数 `&style=real` 或 `&style=classic` 可指定画风。没有指定画风时会读取本地设置。
+
+## V7 模型与材质
+
+仓库提供可直接运行的压缩 GLB 与实时材质。V7 的离线 Blender 工程体积较大，未包含在仓库。维护者如有对应的 BUPT-Day.blend 工程，可用 Blender 4.5 执行下列命令重新导出，并重算人行路线。
+
+~~~sh
+blender -b BUPT-Day.blend --python-exit-code 3 -P work/export7.py
+python -X utf8 work/routes6.py
+~~~
+
+导出器将三角形按面积排序，保留玻璃、金属、沥青和石材等表面编号。切换画风只更新着色器和光照参数。漫游时，树木与建筑根据镜头距离分级显示。碰撞仍以校园平面轮廓和台阶表面为主，部分小型栏杆不能阻挡角色。
+
+## 素材
+
+[Poly Haven CC0](https://polyhaven.com/license) 素材经色调映射与通道压缩后嵌入游戏。可选运行 `python work/textures7.py 素材目录`，需 NumPy 和 OpenCV。目录根部放同名 .hdr，pbr 子目录放同名 _Diffuse.jpg。
+
+- [kloofendal_48d_partly_cloudy_puresky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky) 与 [evening_road_01_puresky](https://polyhaven.com/a/evening_road_01_puresky)
+- [concrete_floor_03](https://polyhaven.com/a/concrete_floor_03)、[asphalt_02](https://polyhaven.com/a/asphalt_02)、[leafy_grass](https://polyhaven.com/a/leafy_grass)
+
+## 旧版场景重建
+
+以下步骤保留作历史参考，不能生成 V7 的新增建筑细节。
 
 V6 的天气、人流与设置在浏览器中运行。静态 GLB 和 Blender 工程沿用第四版的场景管线。以下是可选的模型重建步骤，会覆盖生成文件。先保存手工修改，再从项目根目录执行。建议在 Windows x64、Python 3.13 的独立虚拟环境中安装依赖。默认字体读取系统楷体，可用 BUPT_FONT 指向本地中文 TTF。
 
@@ -26,11 +48,6 @@ python -X utf8 work/index4.py
 python -X utf8 work/build4.py
 python -X utf8 work/gallery4.py
 python -X utf8 work/mkmap4.py
-Copy-Item outputs/v4/campus.glb outputs/v6/campus.glb
-python -X utf8 work/routes6.py
-npm ci --prefix work
-npm test --prefix work
-npm run build --prefix work
 ~~~
 
 Blender 工程、渲染图及地点核对页面生成到 outputs/v4。站点跳转、建筑标注与碰撞轮廓依赖地图数组顺序，替换数据前请核对索引。

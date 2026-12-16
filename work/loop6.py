@@ -2,7 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image
 import base64,io
-o=Path('outputs/v6')
+o=Path('outputs/v7')
 frames=[]
 with sync_playwright() as w:
  b=w.chromium.launch(channel='chrome',args=['--enable-unsafe-swiftshader'])

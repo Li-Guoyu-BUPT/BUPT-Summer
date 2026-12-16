@@ -5,4 +5,5 @@
 *.ps1 text eol=crlf
 docs/walk.html linguist-generated=true
 docs/campus.bin linguist-generated=true
+docs/campus7.bin linguist-generated=true
 work/*.json linguist-generated=true
