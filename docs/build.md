@@ -2,6 +2,8 @@
 
 ## 在线版
 
+`docs/music.js` 负责首页与校园内的音乐播放。修改后运行下方构建命令同步到漫游页与离线包。默认仅引用在线曲目。需要本地配乐时，用 `python -X utf8 work/game6.py --qing 本地音乐路径.mp3` 将个人使用的音源嵌入本地 HTML。该选项不能与 `--site` 同时使用。
+
 两种画风共用压缩模型 `docs/campus7.bin`、植被 `work/plants7.json` 与材质 `work/materials7.json`。构建网页和离线包无需安装 Blender。
 
 ~~~sh

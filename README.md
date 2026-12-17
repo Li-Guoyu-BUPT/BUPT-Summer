@@ -34,9 +34,13 @@
 
 ## 操作指南
 
+进入校园会自动尝试循环播放花粥的[《清》](https://music.163.com/song?id=1358003715)。按 <kbd>B</kbd> 暂停或继续，在「设置」里调音量。若浏览器限制自动播放，开始行走或拖动画面即可。游戏会记住暂停和音量设置。
+
+音乐通过网易云音乐在线播放，受网络和曲目可用性影响。公开下载包不包含录音，断网仍可游览校园。
+
 [在线版](https://li-guoyu-bupt.github.io/BUPT-Summer/) 推荐使用支持 WebGL 2 的桌面 Chrome 或 Edge。选好起点再点出发，首次进入需加载约 20.5 MB 的模型。手机上可按住「前进」行走，拖动画面转向。
 
-[下载离线试玩包](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest/download/BUPT-Summer-v7-play.zip)，解压后双击 **北邮漫游.html**，无需安装或联网。
+[下载离线试玩包](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest/download/BUPT-Summer-v7.1-play.zip)，解压后双击 **北邮漫游.html**，无需安装或联网。
 
 | 动作 | 电脑操作 |
 | --- | --- |

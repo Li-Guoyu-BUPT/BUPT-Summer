@@ -1,22 +1,36 @@
 """Build the offline edition by default and the GitHub Pages edition with --site."""
+import argparse
 import base64
 import json
 from pathlib import Path
 import subprocess
-import sys
+
 
 root = Path(__file__).resolve().parent
 out = root.parent / "outputs" / "v7"
 site = root.parent / "docs"
 out.mkdir(parents=True, exist_ok=True)
 packed = site / "campus7.bin"
-online = "--site" in sys.argv
+parser = argparse.ArgumentParser()
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--site", action="store_true")
+mode.add_argument("--qing", type=Path, help="Embed a local MP3 of 清 in the offline edition only")
+args = parser.parse_args()
+online = args.site
 subprocess.run(["node", "-e", """
 require("esbuild").buildSync({
     entryPoints:["game6.js"], bundle:true, minify:true, outfile:"play6.js"
 })
 """], cwd=root, check=True)
 text = (root / "game6.html").read_text(encoding="utf8")
+if args.qing:
+    data = base64.b64encode(args.qing.read_bytes()).decode("ascii")
+    text = text.replace("<!-- audio -->", '<audio id="qing" loop preload="metadata" src="data:audio/mpeg;base64,' + data + '"></audio>')
+    text = text.replace("<title>北邮漫游 · 西土城</title>", "<title>北邮之夏 · 清 ｜ 西土城漫游</title>")
+for key, file in [("player", "player.html"), ("music-settings", "music-settings.html")]:
+    text = text.replace(f"<!-- {key} -->", (root / file).read_text(encoding="utf8"))
+player = (site / "music.js").read_text(encoding="utf8")
+text = text.replace("<!-- soundtrack -->", "<script>" + player + "</script>")
 trees = [(x,-z) for k,x,_,z,*_ in json.loads((root / "plants7.json").read_text()) if k<2]
 circles = [[round(x,2),round(-y,2),.38] for x,y in trees]
 for d in [-10.15,-5.15,5.15,10.15]:
@@ -49,4 +63,4 @@ if online:
     (site / ".nojekyll").touch()
 else:
     asset = base64.b64encode(packed.read_bytes()).decode()
-    (out / "北邮漫游.html").write_text(text.replace("@DATA@",asset),encoding="utf8")
+    (out / ("北邮漫游-清.html" if args.qing else "北邮漫游.html")).write_text(text.replace("@DATA@",asset),encoding="utf8")

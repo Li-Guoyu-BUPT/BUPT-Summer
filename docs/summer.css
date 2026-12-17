@@ -34,6 +34,11 @@ header, nav, nav a, .intro, .brand, .enter {display: flex; align-items: center}
 header, .intro {justify-content: space-between}
 .brand {font: italic 26px/1 var(--serif); gap: 15px}
 .brand svg {color: var(--gold)}
+#trackChip {display:flex; align-items:center; gap:8px; width:auto; padding:0; font:inherit; color:var(--gold)}
+#trackChip[aria-pressed=true] path:last-child {display:none}
+#trackChip[aria-pressed=false] {color:var(--paper)}
+@media(max-width:810px){#trackChip span{display:none}}
+@media(max-width:440px){header nav{gap:11px} header .brand{font-size:16px} .brand svg{display:none}}
 nav {gap: clamp(22px, 2.6vw, 48px)}
 nav a {min-height: 44px; gap: 7px}
 nav a:hover, button:hover {color: var(--gold)}
@@ -83,7 +88,7 @@ dd {text-align: right; color: var(--gold)}
   .brand {font-size: 18px; gap: 8px}
   .brand svg {width: 32px}
   nav {gap: 15px; font-size: 14px}
-  nav a:nth-child(2) svg {display: none}
+  nav a[href$='releases/latest'] svg {display: none}
   .reel {font-size: 14px}
   .reel img {aspect-ratio: 1.28}
   .title p {letter-spacing: 0; margin: 12px 0 22px}
@@ -93,7 +98,8 @@ dd {text-align: right; color: var(--gold)}
 }
 @media (max-width: 370px) {
   .brand svg {display: none}
-  nav {gap: 10px}
+  header nav {gap: 8px; font-size: 13px}
+  header .brand {font-size: 14px}
   dialog {padding: 16px}
 }
 @media (orientation: landscape) and (max-height: 580px) {

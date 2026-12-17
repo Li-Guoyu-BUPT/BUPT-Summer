@@ -536,13 +536,15 @@ $("settings").onclick = () => {
 };
 $("done").onclick = $("close").onclick = () => prefs.close();
 $("reset").onclick = () => applySettings({});
-prefs.onchange = () =>
+prefs.onchange = (event) => {
+  if (event.target.id === "musicVolume") return;
   applySettings({
     water: $("water").checked,
     real: prefs.querySelector("input[value=real]").checked,
     high: $("quality").checked,
     amount: Number(prefs.querySelector("input[name=density]:checked").value),
   });
+};
 prefs.addEventListener("click", (e) => {
   if (e.target !== prefs) return;
   const b = prefs.getBoundingClientRect();

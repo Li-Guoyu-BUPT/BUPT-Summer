@@ -1,0 +1,31 @@
+<style>
+#trackChip{position:fixed;left:24px;top:117px;display:flex;align-items:center;gap:11px;background:#191816ed;color:#fffcf5;box-shadow:0 4px 18px #0002;padding:10px 15px;border-radius:12px;font-size:14px;line-height:20px}
+#trackChip:hover{background:#312e28}
+#trackChip em{font-size:12px;color:#dfd6c9;font-style:normal;margin-left:7px}
+#trackChip kbd{border:1px solid #fff3;padding:0 4px;line-height:16px;border-radius:4px;font:12px/16px Georgia;color:#fff9}
+#trackChip svg,#bars{color:#f9dca2;width:16px;height:16px}
+#bars{display:none;gap:2px;align-items:center}
+#bars i{width:2px;height:14px;background:currentColor;border-radius:2px;animation:soundbar .72s ease-in-out infinite alternate}
+#bars i:nth-child(2){animation-delay:-.34s;height:10px}
+#bars i:nth-child(3){animation-delay:-.58s;height:16px}
+#bars i:nth-child(4){animation-delay:-.22s;height:8px}
+#trackChip[aria-pressed=true] #bars{display:flex}
+#trackChip[aria-pressed=true] svg{display:none}
+@keyframes soundbar{from{transform:scaleY(.24)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#bars i{animation:none}}
+@media(max-width:900px){#trackChip{left:10px;top:12px;padding:13px}#trackChip span,#trackChip kbd{display:none}}
+@media(max-width:390px){#trackChip{top:67px}}
+#prefs #soundPanel{background:#ffffff09;padding:15px 16px;border-radius:15px;margin:16px 0 8px}
+#soundPanel>div{display:flex;align-items:center;gap:12px}
+#soundPanel strong{font-size:15px;font-weight:500}
+#soundPanel #musicStatus{margin:3px 0 0;font-size:12px}
+#musicToggle{background:#f9dca2;color:#352918;font-weight:600;padding:9px 15px;margin-left:auto;white-space:nowrap}
+#soundPanel .volumeLine{margin-top:12px;font-size:13px;color:#e4dfd4}
+#musicVolume{min-width:0;flex:1;cursor:pointer;accent-color:#f9dca2;margin:0;height:23px;touch-action:pan-y}
+#musicValue{font-variant-numeric:tabular-nums;width:40px;text-align:right}
+#prefs{scrollbar-width:thin;scrollbar-color:#6c6259 transparent}
+@media(max-height:820px),(max-width:480px){#prefs{padding:17px 20px}#prefs fieldset{margin:15px 0 12px}#prefs .levels{margin-top:9px}#prefs .row{padding:12px 0}}
+</style>
+<button type="button" id="trackChip" aria-pressed="false" aria-label="播放《清》 · 花粥 (B)">
+<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 2.7Q3 1.3 4.25 2L14 7.25Q15 8 14 8.75L4.25 14Q3 14.7 3 13.3Z"/></svg>
+<i id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></i><span>清<em>花粥</em></span><kbd>B</kbd></button>

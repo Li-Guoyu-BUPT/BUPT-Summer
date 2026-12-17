@@ -53,7 +53,7 @@ footer {bottom:29px}
   #menu {z-index:5;right:10px}
 }
 </style>
-<canvas id=world></canvas><div id=hud><header>北邮之夏<small>BUPT Summer</small></header><button id=forward>前进</button>
+<!-- audio --><canvas id=world></canvas><div id=hud><header>北邮之夏<small>BUPT Summer</small></header><!-- player --><button id=forward>前进</button>
 <nav><button id=bird>全景 M</button><button id=sun>晴天 ▾</button><button id=settings aria-haspopup="dialog"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>设置</button><button id=go>地点 ↓</button></nav><div id=climate hidden></div><div id=menu hidden></div>
 <div id=map><canvas id=mini width=340 height=340 style="width:170px;height:170px"></canvas></div>
 <footer><b>W A S D</b> 移动 <b>Shift</b> 跑步 <b>拖动</b> 环视 <b>滚轮</b> 缩放 <b>R</b> 画风 <b>G</b> 仰望 <b>H</b> 隐藏界面</footer><div id=credit>© OpenStreetMap contributors · ODbL</div><div id=evidence hidden></div><div id=hint></div></div>
@@ -63,10 +63,12 @@ footer {bottom:29px}
 <div class=levels><label><input type=radio name=look value="classic"><span>经典</span></label><label><input type=radio name=look value="real"><span>写实</span></label></div></fieldset>
 <fieldset><legend>校园人流</legend><p>学生沿校园道路行走，雨天会撑伞。</p>
 <div class=levels><label><input type=radio name=density value="0"><span>无人</span></label><label><input type=radio name=density value="1"><span>稀疏</span></label><label><input type=radio name=density value="2"><span>日常</span></label><label><input type=radio name=density value="3"><span>热闹</span></label></div></fieldset>
+<!-- music-settings -->
 <label class=row><span>音乐喷泉<em>控制未来学习大楼前的喷泉水柱</em></span><input id=water type=checkbox role=switch></label>
 <label class=row><span>高清画面<em>提高渲染分辨率，可能影响流畅度</em></span><input id=quality type=checkbox role=switch></label>
 <div class=bottom><button id=reset>恢复默认</button><button id=done>返回校园</button></div>
 </dialog><div id=loading>正在载入西土城校区<small>BEIJING UNIVERSITY OF POSTS AND TELECOMMUNICATIONS</small></div>
+<!-- soundtrack -->
 <!-- @LICENSE@ -->
 <script>window.routes=@ROUTES@;window.locationData=@INDEX@;window.jetData=@JETS@;const circles=@CIRCLES@,polys=@POLYS@,names=@NAMES@;window.onerror=(e)=>document.getElementById('loading').textContent='请开启浏览器硬件加速并刷新页面　'+e</script>
 <script type="application/octet-stream" id=asset>@DATA@</script><script>@SOURCE@</script></html>

@@ -1,11 +1,19 @@
 """Smoke-test the published files without contacting GitHub Pages."""
 from functools import partial
+from io import BytesIO
+import wave
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
 
+
+# Substitute a short local fixture to verify browser playback without a music service.
+fixture = BytesIO()
+with wave.open(fixture, "wb") as samples:
+    samples.setparams((1, 2, 16000, 0, "NONE", ""))
+    samples.writeframes(bytes(32000 * 8))
 
 docs = Path(__file__).resolve().parents[1] / "docs"
 handler = partial(SimpleHTTPRequestHandler, directory=str(docs))
@@ -23,6 +31,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
         mobile = key == "night"
         size = {"width": 390, "height": 844} if mobile else {"width": 1280, "height": 800}
         page = browser.new_page(viewport=size, has_touch=mobile)
+        page.route("https://music.163.com/song/media/outer/**",
+                   lambda route: route.fulfill(content_type="audio/wav", body=fixture.getvalue()))
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)
         page.evaluate("localStorage.setItem('bupt.weather', '1')")
@@ -37,6 +47,12 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
         page.click(".real" if real else ".enter")
         page.wait_for_selector("#loading", state="detached", timeout=60000)
         page.wait_for_function("document.querySelector('#hint').textContent.length > 0")
+        page.wait_for_function("document.getElementById('qing').currentTime > 0")
+        assert page.locator("#qing").evaluate("a => a.loop && !a.paused")
+        page.keyboard.press("b")
+        assert page.locator("#qing").evaluate("a => a.paused")
+        page.keyboard.press("b")
+        page.wait_for_function("!document.getElementById('qing').paused")
         assert weather in page.inner_text("#sun")
         assert name in page.inner_text("#hint")
         assert page.evaluate("localStorage.getItem('bupt.weather')") == "1"
@@ -49,6 +65,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
         assert page.inner_text("#hint") == before and weather in page.inner_text("#sun")
         page.click("#settings")
         page.click("input[value=real]")
+        page.fill("#musicVolume", "23")
+        assert page.locator("#qing").evaluate("a => a.volume === .23 && !a.paused")
         page.click("#done")
         assert page.locator("input[value=real]").is_checked()
         assert page.locator("#menu button").count() == 111
