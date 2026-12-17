@@ -4,6 +4,7 @@ import { campusLife } from "./students6.js";
 import * as T from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+const sha = window.shahe;
 const $ = (id) => document.getElementById(id),
   canvas = $("world"),
   scene = new T.Scene(),
@@ -22,7 +23,7 @@ let high = false,
   phase = 0,
   blend = 0,
   oy = -1.02,
-  oz = 850;
+  oz = sha ? 1140 : 850;
 function resize() {
   r.setPixelRatio(high ? Math.max(1.5, Math.min(2, devicePixelRatio)) : 1);
   r.setSize(innerWidth, innerHeight);
@@ -67,6 +68,7 @@ uniform sampler2D skyDay,skyLate,tiles;
 vec3 panoramaAt(vec3 d,float m){
   vec2 coord=vec2(.5+atan(d.z,d.x)*.15915494,.5+asin(max(.015,min(1.,d.y)))*.31830989);
   vec3 clr=texture2D(skyDay,coord).rgb;
+  if(m==5.)clr=mix(clr,texture2D(skyLate,vec2(1.-coord.x,coord.y)).rgb,.63)*vec3(1.15,.92,.79);
   if(m==3.)clr=texture2D(skyLate,coord).rgb*vec3(.95,.72,.66);
   if(m==1.||m==2.)clr=mix(vec3(.25,.31,.39),vec3(dot(clr,vec3(.27,.59,.14))),.39)*(m==1.?.67:1.37);
   if(m==4.)clr*=vec3(.046,.076,.17);
@@ -120,7 +122,7 @@ void main(){
    c=mix(vec3(.53,.61,.67),vec3(.09,.14,.205),h)*(.56+f*.83);
    if(mode==2.)c=c*.69+vec3(.34,.37,.4);
   }else{
-   float s=max(dot(n,normalize(vec3(-.69,mix(.87,.15,evening),.82))),0.);
+   float s=max(dot(n,normalize(vec3(mode==5.?.91:-.69,mode==5.?.27:mix(.87,.15,evening),.82))),0.);
    c=mix(vec3(.8,.88,.96),vec3(.024,.18,.52),h);
    vec3 cloud=vec3(.98,.99,1.);
    if(mode==3.){
@@ -238,18 +240,18 @@ lampMap.height = 2304;
 const lc = lampMap.getContext("2d");
 lc.fillStyle = "black";
 lc.fillRect(0, 0, 1536, 2304);
-lc.setTransform(2.5, 0, 0, 2.5, 768, 800);
+lc.setTransform(sha ? 1.45 : 2.5, 0, 0, 2.5, 768, 800);
 const pools = new T.CanvasTexture(lampMap);
 pools.flipY = false;
 function addLamps(o) {
   const wing = o.name.includes("双翼灯");
-  if (!wing && !o.name.includes("校园路灯")) return;
+  if (sha ? !/道路照明|沿街灯具/.test(o.name) : !wing && !o.name.includes("校园路灯")) return;
   const { position: p, color: c } = o.geometry.attributes;
   const list = [];
   for (let i = 0; i < p.count; i++) {
     let y = p.getY(i);
     if (
-      !(wing ? y > 3.49 && y < 4.15 : y > 5.37 && y < 5.45) ||
+      !(sha ? y > 6 && y < 8.2 : wing ? y > 3.49 && y < 4.15 : y > 5.37 && y < 5.45) ||
       c.getX(i) < 0.84 ||
       c.getY(i) < 0.73 ||
       c.getZ(i) < 0.43
@@ -372,7 +374,7 @@ function inside(p, x, z) {
   }
   return hit;
 }
-walls.push(
+if (!sha) walls.push(
   [
     [244, 57],
     [251, 57],
@@ -463,7 +465,8 @@ function jump([n, x, z, t]) {
                     ].includes(n)
                   ? -0.108
                   : 0.045;
-  zoom = 4;
+  if (sha) pitch = n === "景观湖" ? .13 : ["鸿雁路","田径场"].includes(n) ? 0.02 : -0.145;
+  zoom = sha && n === "景观湖" ? 6 : 4;
   setOver(false);
   $("menu").hidden = true;
 }
@@ -557,7 +560,7 @@ prefs.addEventListener("click", (e) => {
     prefs.close();
 });
 function jets(t) {
-  spray.visible = running && !over && Math.hypot(P.x + 15.7, P.z - 180.3) < 210;
+  spray.visible = running && !over && (sha ? wx.mode.value !== 2 && Math.hypot(P.x - 203, P.z - 85) < 225 : Math.hypot(P.x + 15.7, P.z - 180.3) < 210);
   if (!spray.visible) return;
   let time = t * 0.001,
     k = 0;
@@ -567,20 +570,20 @@ function jets(t) {
       const age =
         ((((q / count + time * 0.4 + i * j * 0.71) % 1) + 1) % 1) * 2.5;
       const wave = 0.5 + 0.5 * Math.sin((time - age) * 2.35 - r * 1.38);
-      const speed = Math.sqrt(
+      const speed = sha ? 4.8 + wave * 1.12 : Math.sqrt(
         19.62 * (0.65 + wave * (r < 1.5 ? 6.4 : r < 3.1 ? 3.54 : 1.56)),
       );
       const h = age * (speed - 4.905 * age),
         a = q * 2.399 + i + j;
-      drop[k++] = x + Math.cos(a) * age * 0.106;
+      drop[k++] = x + Math.cos(a) * age * (sha ? 2.93 : 0.106);
       drop[k++] = h >= 0 ? 0.24 + h : -8;
-      drop[k++] = z + Math.sin(a) * age * 0.106;
+      drop[k++] = z + Math.sin(a) * age * (sha ? 2.93 : 0.106);
     }
   }
   waterGeo.attributes.position.needsUpdate = true;
 }
 const records = window.locationData;
-const quick = {
+const quick = sha?.quick || {
   科学会堂: [89, 133, Math.PI],
   红楼商业街: [51, -104, -1.68],
   综合食堂: [-158, -111, 1.56],
@@ -696,7 +699,7 @@ function setOver(o) {
   for (const m of surroundings) m.visible = !o;
   $("bird").textContent = o ? "步行 M" : "全景 M";
   player.visible = !o;
-  let a = o ? 490 : 73;
+  let a = o ? (sha ? 630 : 490) : 73;
   Object.assign(sh.camera, { left: -a, right: a, top: a, bottom: -a });
   sh.camera.updateProjectionMatrix();
   scene.fog.density = o ? 0.00025 : 0.0028;
@@ -760,6 +763,7 @@ const modes = [
     0.0047,
   ],
 ];
+if (sha) modes.push(["晨光","#ffd3a0",0xffe9df,0xffdec0,1.21,0xffc17f,3.42,0xf6ddcc,.0037]);
 let gaze = null;
 function lookSky() {
   if (over) setOver(false);
@@ -789,7 +793,7 @@ function weather(i, save = true) {
     e.setAttribute("aria-pressed", k === i),
   );
   try {
-    if (save) localStorage.setItem("bupt.weather", i);
+    if (save) localStorage.setItem(sha ? "bupt.shahe.weather" : "bupt.weather", i);
   } catch {}
 }
 $("sun").onclick = () => {
@@ -811,10 +815,10 @@ modes.forEach(([name, col], i) => {
 });
 let initial = 0;
 try {
-  initial = Number(localStorage.getItem("bupt.weather")) || 0;
+  initial = Number(localStorage.getItem(sha ? "bupt.shahe.weather" : "bupt.weather")) || 0;
 } catch {}
 // A shared scene sets the opening shot without changing the saved weather.
-const scenes = new Map([
+const scenes = new Map(sha ? Object.entries(sha.scenes) : [
   ["gate", ["西门", 3]],
   ["street", ["红楼商业街", 0]],
   ["snow", ["教三楼", 2]],
@@ -828,8 +832,8 @@ document.addEventListener("pointerdown", (e) => {
 function atmosphere(t) {
   const i = wx.mode.value;
   const real = finish.realism.value;
-  hemi.intensity = modes[i][4] * (real ? [1.12, 1.08, 1.05, 1.08, 1.08][i] : 1);
-  light.intensity = modes[i][6] * (real ? [0.91, 0.75, 0.83, 0.87, 1][i] : 1);
+  hemi.intensity = modes[i][4] * (real ? [1.12, 1.08, 1.05, 1.08, 1.08, 1.03][i] : 1);
+  light.intensity = modes[i][6] * (real ? [0.91, 0.75, 0.83, 0.87, 1, 0.91][i] : 1);
   wx.clockW.value = t * 0.001;
   scene.fog.density = over ? 0.00025 : modes[i][8];
   rain.visible = !over && i === 1;
@@ -847,7 +851,7 @@ window.onkeydown = (e) => {
   keys[e.code] = true;
   if (e.repeat) return;
   if (e.code == "Escape") $("climate").hidden = true;
-  if (/^[1-5]$/.test(e.key)) weather(+e.key - 1);
+  if (/^[1-6]$/.test(e.key) && modes[+e.key-1]) weather(+e.key - 1);
   if (e.code === "KeyR")
     applySettings({
       water: running,
@@ -888,7 +892,7 @@ canvas.onwheel = (e) => {
 };
 let ctx = $("mini").getContext("2d"),
   last = 0;
-const roads = [
+const roads = sha?.roads || [
   [
     [-214, 68],
     [-181, 67],
@@ -2385,9 +2389,9 @@ const roads = [
   ],
 ];
 function minimap() {
-  let x = over ? 5 : P.x,
-    z = over ? 140 : P.z,
-    f = over ? 0.36 : 1.37;
+  let x = over ? (sha ? 0 : 5) : P.x,
+    z = over ? (sha ? 0 : 140) : P.z,
+    f = over ? (sha ? 0.31 : 0.36) : 1.37;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.fillStyle = "#192f40";
   ctx.fillRect(0, 0, 340, 340);
@@ -2399,7 +2403,7 @@ function minimap() {
     ctx.beginPath();
     p.forEach(([u, v]) => ctx.lineTo(u, v));
     ctx.closePath();
-    ctx.fillStyle = i ? "#668394" : "#27465a";
+    ctx.fillStyle = i ? (sha && i <= sha.waterCount ? "#3988a2" : "#668394") : "#27465a";
     ctx.fill();
     if (!i) {
       ctx.save();
@@ -2420,7 +2424,8 @@ function minimap() {
   });
   ctx.fillStyle = "#578b77";
   ctx.beginPath();
-  ctx.ellipse(189, 252, 49, 82, 0, 0, pi * 2);
+  if (sha) ctx.ellipse(-214,-235,46,84,0,0,2*pi);
+  else ctx.ellipse(189, 252, 49, 82, 0, 0, pi * 2);
   ctx.fill();
   ctx.restore();
   ctx.fillStyle = "white";
@@ -2429,7 +2434,7 @@ function minimap() {
   ctx.fillText("N", 170, 25);
   ctx.font = "18px Microsoft YaHei";
   names
-    .filter(([n]) =>
+    .filter(([n]) => sha ||
       [
         "学生10号公寓",
         "图书馆",
@@ -2481,7 +2486,8 @@ function catalog(o) {
     if (
       h < 0.02 ||
       h >
-        (o.name.startsWith("WalkSteps")
+        (sha ? (/^(图书馆|公共教学楼|教学实验综合楼|学生活动中心)/.test(o.name) ? 5.45 : .54)
+          : o.name.startsWith("WalkSteps")
           ? 5
           : o.name.includes("未来学习大楼")
             ? 1.9
@@ -2497,6 +2503,17 @@ function catalog(o) {
       d = a[w],
       e = a[w + 2],
       tri = [x, z, b, c, d, e, h];
+    if (sha && h > .55) {
+      // Only use stairs and terraces, excluding window ledges, rails and canopies.
+      const dx=x-149, dy=-z+30, run=dy*.87758-dx*.47943;
+      const entry = Math.abs(dx*.87758+dy*.47943)<12.1 && run>=-.2 && run<15;
+      const lab = x>=201.8 && x<=216.2 && Math.min(Math.abs(z-16.5),Math.abs(z+46.5))<8.6;
+      const lib = (x>=250.9 && x<=271.1 && z<=-102.9 && z>=-122) ||
+        (x>=279.9 && z>=-175.1 && Math.hypot(x-280,z+175)<61) ||
+        (x>201.8 && x<220 && Math.abs(z+166)<5.1);
+      if (!(entry || lab || lib || (x>87 && x<95 && z<-128 && z>-147))) continue;
+      if (Math.abs((b-x)*(e-z)-(c-z)*(d-x)) < .12) continue;
+    }
     if (Math.abs((b - x) * (e - z) - (c - z) * (d - x)) < 1e-7) continue;
     for (
       let j = Math.floor(Math.min(x, b, d) / 12);
@@ -2534,7 +2551,7 @@ function occlusionMap() {
   const c = can.getContext("2d");
   c.fillStyle = "#fff";
   c.fillRect(0, 0, 1536, 2304);
-  c.setTransform(2.5, 0, 0, 2.5, 768, 800);
+  c.setTransform(sha ? 1.45 : 2.5, 0, 0, 2.5, 768, 800);
   for (let [x, z, r] of circles) {
     const g = c.createRadialGradient(x, z, 0.1, x, z, r * 6 + 1.5);
     g.addColorStop(0, "#000a");
@@ -2651,7 +2668,7 @@ function polish(m) {
   }
  }
  diffuseColor.rgb*=max(.28,1.+variation);
- if(hgt<.6)diffuseColor.rgb*=texture2D(aoGround,(posW.xz*2.5+vec2(768.,800.))/vec2(1536.,2304.)).r;
+ if(hgt<.6)diffuseColor.rgb*=texture2D(aoGround,(posW.xz*vec2(${sha ? "1.45" : "2.5"},2.5)+vec2(768.,800.))/vec2(1536.,2304.)).r;
  if(mode==2.){
  float cover=smoothstep(.24,.85,Nw.y+medium*.36+stone*.24+macro*.23);
  float depth=(green||hgt>.52)?.97:clamp(.55+macro*.72+medium*.2,.15,.98);
@@ -2663,6 +2680,15 @@ function polish(m) {
         .replace(
           "#include <opaque_fragment>",
           `
+ if(abs(kindW-8.)<.1 && mode!=2.){
+    vec3 eye=normalize(posW-cameraPosition);
+    vec2 drift=vec2(clockW*.36,clockW*.08);
+    float ripple=grainAt(posW.xz*vec2(2.,14.)+drift*6.)+grainAt(posW.xz*4.-drift);
+    vec3 reflected=reflect(eye,normalize(vec3(.056*ripple,1.,.096*ripple)));
+    vec3 waterSky=panoramaAt(reflected,mode);
+    outgoingLight=mix(outgoingLight,waterSky,.24+.53*pow(1.-abs(eye.y),3.));
+    if(mode==4.) outgoingLight+=vec3(.24,.108,.032)*pow(max(0.,sin(posW.x*1.4+ripple*2.)),8.)*.55;
+ }
  if(windowPane){
   vec3 eye=normalize(posW-cameraPosition);
   vec3 ref=reflect(eye,Nw);
@@ -2708,12 +2734,12 @@ function polish(m) {
   outgoingLight+=vec3(.27,.37,.49)*(sheen*(.18+.46*wet)+splash*.38)*(.8+medium*.5);
  }
  if(mode>=3.){
-  if(abs(posW.x+231.)<5.&&abs(posW.z-191.)<16.&&hgt<11.){
+  if(${sha ? "false" : "true"}&&abs(posW.x+231.)<5.&&abs(posW.z-191.)<16.&&hgt<11.){
    float uplight=.14+.31*exp(-abs(hgt-7.6)*1.1);
    outgoingLight+=base*vec3(1.,.65,.32)*uplight;
    if(hgt>6.7&&hgt<8.6&&base.r>.96&&base.b<.32)outgoingLight+=vec3(.88,.56,.18);
   }
-  float beam=texture2D(pools,(posW.xz*2.5+vec2(768.,800.))/vec2(1536.,2304.)).r;
+  float beam=texture2D(pools,(posW.xz*vec2(${sha ? "1.45" : "2.5"},2.5)+vec2(768.,800.))/vec2(1536.,2304.)).r;
   outgoingLight+=(.11+base)*vec3(1.,.55,.18)*beam*(1.-smoothstep(1.,6.,hgt))*(mode==4.?1.3:.52);
   if(hgt>5.37&&hgt<5.45&&base.r>.94&&base.g>.73&&base.b<.6)outgoingLight+=vec3(1.,.74,.38);
  }
@@ -2797,12 +2823,12 @@ function frame(t) {
   P.y = floorAt(P.x, P.z) + 0.012;
   if (over) {
     cam.position.set(
-      5 + Math.sin(oy) * oz * 0.51,
+      (sha ? 0 : 5) + Math.sin(oy) * oz * 0.51,
       oz * 0.86,
-      140 + Math.cos(oy) * oz * 0.51,
+      (sha ? 0 : 140) + Math.cos(oy) * oz * 0.51,
     );
-    cam.lookAt(5, 0, 140);
-    light.target.position.set(0, 0, 140);
+    cam.lookAt(sha ? 0 : 5, 0, sha ? 0 : 140);
+    light.target.position.set(0, 0, sha ? 0 : 140);
   } else {
     let dir = new V(
         -Math.sin(theta) * Math.cos(pitch),
@@ -2838,7 +2864,7 @@ function frame(t) {
   light.position
     .copy(light.target.position)
     .add(
-      new V(-0.69, night ? 0.27 : 0.87, 0.82).normalize().multiplyScalar(940),
+      new V(wx.mode.value===5 ? 0.91 : -0.69, night || wx.mode.value===5 ? 0.27 : 0.87, 0.82).normalize().multiplyScalar(940),
     );
   sky.position.copy(cam.position);
   if (t - last > 75) {
@@ -2886,9 +2912,9 @@ async function start() {
     jump([name, ...quick[name]]);
     if (name === "西门") {
       pitch = -0.071;
-      zoom = 6.5;
+      zoom = sha ? 8 : 6.5;
     }
-  } else jump(dest[0]);
+  } else jump(sha ? ["西门", ...quick["西门"]] : dest[0]);
   $("loading").remove();
   requestAnimationFrame(frame);
 }

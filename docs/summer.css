@@ -123,3 +123,75 @@ dd {text-align: right; color: var(--gold)}
   .enter:hover svg {transform: translateX(6px)}
   .reel a:not([aria-current]):hover img {transform: translateY(-5px)}
 }
+
+/* Two campuses share the same landing page and audio preferences. */
+#chooser, .choosing .panorama, .choosing .intro {display:none}
+main.choosing {gap:0; padding:0; background:#101316}
+.choosing header {
+  position:absolute; inset:0 0 auto; z-index:2;
+  padding:clamp(12px,3.4vh,44px) var(--edge);
+  background:linear-gradient(#080b12b3,transparent);
+}
+.choosing #chooser {
+  display:grid; position:relative; grid-template-columns:1fr 1fr;
+  gap:1px; min-height:100svh; background:#fff5;
+}
+#chooseTitle {
+  position:absolute; z-index:1; pointer-events:none; top:18%; width:100%;
+  text-align:center; letter-spacing:.13em; padding-left:.13em;
+  font-size:clamp(44px,min(6.5vw,11vh),116px); text-shadow:0 2px 24px #0007
+}
+#chooseTitle span {
+  display:block; font: 15px/1.6 "Microsoft YaHei",sans-serif;
+  margin-top:16px; letter-spacing:.36em; padding-left:.36em
+}
+#chooser a {
+  isolation:isolate; position:relative; overflow:hidden; display:flex;
+  align-items:flex-end; justify-content:space-between; gap:8px;
+  padding:var(--edge); padding-bottom:clamp(42px,9svh,132px)
+}
+#chooser a img,#chooser a::after {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#chooser a::after {
+  content:"";z-index:-1;
+  background:linear-gradient(#13121a59,#110f1d47 24%,transparent 50%,#0c0d12ca 95%);
+}
+#chooser a:focus-visible {outline-offset:-6px}
+#chooser a small {font: 14px/1.4 Georgia,serif;letter-spacing:.24em;color:var(--gold)}
+#chooser h2 {font:500 clamp(34px,4.3vw,90px)/1.25 var(--serif);margin:8px 0 14px}
+#chooser a span {font-size:clamp(14px,1.2vw,20px);letter-spacing:.08em;color:#ffffffdf}
+#chooser b {
+  display:grid;place-items:center;width:clamp(48px,5vw,90px);aspect-ratio:1;
+  border:1px solid #fff9;border-radius:50%;font:normal clamp(23px,2.6vw,46px)/1 Arial
+}
+#chooser a:is(:hover,:focus-visible) b {background:var(--gold);color:var(--ink);border-color:transparent}
+.back {margin-bottom:20px;display:flex;gap:25px;color:var(--gold);font-size:15px}
+.back a:hover {text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){
+  #chooser a img {transition:transform 1s ease}
+  #chooser b {transition:color .2s,background .2s}
+  #chooser a:is(:hover,:focus-visible) img {transform:scale(1.045)}
+}
+@media (max-width:750px) and (orientation:portrait) {
+  .choosing #chooser {grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+  #chooser a {padding:0 var(--edge) 4svh;min-height:300px}
+  #chooseTitle {top:clamp(78px,10svh,135px);font-size:clamp(30px,5svh,52px)}
+  #chooseTitle span {font-size:13px;margin-top:5px}
+  #chooser h2 {font-size:clamp(30px,4.5svh,56px);margin:3px 0 7px}
+  #chooser a small {font-size:12px}
+  #chooser a span {letter-spacing:.02em}
+  #chooser a::after {background:linear-gradient(#13121a57,transparent 46%,#0c0d12e0)}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  #chooser a {padding-bottom:15px}
+  #chooser h2 {font-size:28px;margin:4px 0}
+  #chooseTitle {font-size:32px;top:22%}
+  #chooseTitle span {font-size:13px;margin-top:5px}
+  #chooser a span {font-size:12px}
+  .back {margin:0 0 8px}
+}
+
+@media (max-width:750px) and (orientation:portrait) {
+  .choosing header {padding-block:6px}
+  #chooseTitle {display:flex;align-items:center;justify-content:center;gap:12px;top:clamp(61px,8svh,86px);font-size:clamp(25px,3.8svh,40px)}
+  #chooseTitle span {letter-spacing:.16em;margin-top:0;border-left:1px solid #fff9;padding-left:12px}
+}

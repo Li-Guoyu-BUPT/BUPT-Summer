@@ -7,3 +7,5 @@ docs/walk.html linguist-generated=true
 docs/campus.bin linguist-generated=true
 docs/campus7.bin linguist-generated=true
 work/*.json linguist-generated=true
+docs/shahe.html linguist-generated=true -whitespace
+docs/shahe8.bin linguist-generated=true

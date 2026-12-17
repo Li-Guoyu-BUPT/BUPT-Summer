@@ -71,7 +71,7 @@ export function campusLife(scene, edges, ground, player, camera) {
     s.z = e.a.z + e.z * t + right * k;
   }
   // Include the arrival path even at low density.
-  for (const [x, z] of [
+  for (const [x, z] of globalThis.shahe ? [[-451,-94],[-430,-94],[27,-94],[188,-98],[188,95],[258,-104],[190,0],[89,-187]] : [
     [-240, 191],
     [-234, 191],
     [-224, 190],

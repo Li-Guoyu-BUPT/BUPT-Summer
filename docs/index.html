@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>北邮之夏 · BUPT Summer | 西土城校区 3D 漫游</title>
-  <meta name="description" content="从西门走到教三，逛一逛北京邮电大学西土城校区。探索 111 个地点，切换晴雨、飘雪、晚霞与星空。">
+  <title>北邮之夏 · BUPT Summer | 西土城与沙河双校区 3D 漫游</title>
+  <meta name="description" content="从西土城的教三到沙河的景观湖，漫游北京邮电大学。切换晴雨、飘雪、晚霞与星空。">
   <meta name="theme-color" content="#171512">
   <link rel="icon" href="icon.svg">
   <meta property="og:title" content="北邮之夏 · BUPT Summer">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://li-guoyu-bupt.github.io/BUPT-Summer/">
-  <meta property="og:description" content="从西门走到教三，在浏览器里重游北京邮电大学西土城校区。">
+  <meta property="og:description" content="在浏览器里重游北京邮电大学西土城与沙河校区。">
   <meta property="og:image" content="https://li-guoyu-bupt.github.io/BUPT-Summer/cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="summer.css">
+  <link rel="stylesheet" href="summer.css?v=8">
 </head>
 <body>
-<main>
+<main class="choosing">
   <div class="panorama" aria-hidden="true">
     <img src="gate.jpg" fetchpriority="high" alt="">
   </div>
@@ -41,8 +41,22 @@
       </a>
     </nav>
   </header>
+  <section id="chooser" aria-labelledby="chooseTitle">
+    <h1 id="chooseTitle">北邮之夏 <span>选择校区</span></h1>
+    <a href="index.html?campus=xitucheng" id="xitu">
+      <img src="gate.jpg" alt="">
+      <div><small>XITUCHENG</small><h2>西土城校区</h2><span>西门 · 教三楼 · 时光广场</span></div>
+      <b aria-hidden="true">↗</b>
+    </a>
+    <a href="index.html?campus=shahe" id="sha">
+      <img src="shahe/Night-Water.jpg" alt="">
+      <div><small>SHAHE</small><h2>沙河校区</h2><span>鸿雁路 · 图书馆 · 景观湖</span></div>
+      <b aria-hidden="true">↗</b>
+    </a>
+  </section>
   <div class="intro">
     <div class="title">
+      <div class="back"><a href="index.html">← 切换校区</a><a id="album" href="shahe/index.html" hidden>沙河影集 ↗</a></div>
       <h1>北邮之夏</h1>
       <p>北京邮电大学西土城校区 · 3D 漫游</p>
       <div class="launch"><a class="enter" href="walk.html?style=classic&amp;scene=gate">
@@ -62,11 +76,11 @@
 <dialog aria-labelledby="help-title">
   <form method="dialog"><button aria-label="关闭指南" autofocus>×</button></form>
   <h2 id="help-title">操作指南</h2>
-  <p>选一张校园风景，再点出发。首次进入需加载约 20.5 MB 的模型，推荐使用支持 WebGL 2 的电脑浏览器。</p>
+  <p>先选校区，再选出发地点和画风。每个校区单独加载约 18–21 MB 的模型，推荐使用支持 WebGL 2 的电脑浏览器。</p>
   <dl>
     <dt>行走 / 跑步</dt><dd>W A S D / 按住 Shift</dd>
     <dt>环视 / 缩放</dt><dd>拖动 / 滚轮</dd>
-    <dt>天气与时段</dt><dd>数字键 1 – 5</dd>
+    <dt>天气与时段</dt><dd>1 – 5，沙河 6 为晨光</dd>
     <dt>仰望 / 全景</dt><dd>G / M</dd>
     <dt>经典 / 写实</dt><dd>R 或设置</dd>
     <dt>音乐播放 / 暂停</dt><dd>B</dd>
@@ -79,6 +93,32 @@
   const start = document.querySelector(".enter");
   const view = document.querySelector(".panorama img");
   const scenes = document.querySelectorAll(".reel a");
+  const campus = new URLSearchParams(location.search).get("campus");
+  if (campus === "shahe" || campus === "xitucheng") {
+    document.querySelector("main").classList.remove("choosing");
+    if (campus === "shahe") {
+      document.title = "沙河校区 · 北邮之夏";
+      document.querySelector("#album").hidden = false;
+      document.querySelector(".title p").textContent = "北京邮电大学沙河校区 · 3D 漫游";
+      const spots = [
+        ["gate", "西门", "西门晨光", "Sunrise-GateView"],
+        ["library", "图书馆", "图书馆暮雨", "Rain-Porch"],
+        ["snow", "鸿雁路", "鸿雁初雪", "Snow-Boulevard"],
+        ["night", "景观湖", "湖畔星夜", "Night-Water"],
+      ];
+      scenes.forEach((link,i) => {
+        const [slug,label,caption,file] = spots[i];
+        link.href = "shahe.html?scene=" + slug;
+        link.dataset.place = label;
+        link.lastChild.textContent = caption;
+        link.firstElementChild.alt = label;
+        link.firstElementChild.src = "shahe/" + file + ".jpg";
+      });
+      view.src = scenes[0].firstElementChild.src;
+      start.href = "shahe.html?style=classic&scene=gate";
+      document.querySelector(".real").href = "shahe.html?scene=gate&style=real";
+    }
+  }
   for (const scene of scenes) {
     scene.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

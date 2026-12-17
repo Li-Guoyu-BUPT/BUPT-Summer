@@ -1,6 +1,6 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import plants from "./plants7.json";
+import plants from "plants-data";
 
 export function grove(scene, camera) {
   let seed = 667;
@@ -192,6 +192,21 @@ export function grove(scene, camera) {
       groups.push({ list, transforms, far, kind });
     }
   }
+  const onLawn = new WeakSet();
+  const boundary = window.shahe?.lawn;
+  if (boundary) {
+    for (const { transforms } of groups) {
+      for (const m of transforms) {
+        const x = m.elements[12], z = m.elements[14];
+        let inside = false;
+        for (let j = 1; j < boundary.length; j++) {
+          const [a,b] = boundary[j-1], [c,d] = boundary[j];
+          if ((b > z) !== (d > z) && x < a + (z-b)*(c-a)/(d-b)) inside = !inside;
+        }
+        if (inside) onLawn.add(m);
+      }
+    }
+  }
   const last = new V(Infinity, 0, 0);
   return (mode, over) => {
     crown.color.set(mode === 2 ? 0xd9ebff : 0xffffff);
@@ -201,6 +216,7 @@ export function grove(scene, camera) {
     for (const { list, transforms, far, kind } of groups) {
       let n = 0;
       for (const m of transforms) {
+        if (over && window.shahe && !onLawn.has(m)) continue;
         const a = m.elements,
           d = (a[12] - last.x) ** 2 + (a[14] - last.z) ** 2 + last.y ** 2;
         if (

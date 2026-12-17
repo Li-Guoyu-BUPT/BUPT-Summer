@@ -22,11 +22,15 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
     url = f"http://127.0.0.1:{server.server_port}/"
     browser = w.chromium.launch(channel="chrome", args=["--enable-unsafe-swiftshader"])
     errors = []
-    for key, name, weather in [
-        ("gate", "西门", "傍晚"),
-        ("street", "红楼商业街", "晴天"),
-        ("snow", "教三楼", "雪天"),
-        ("night", "时光广场", "银河夜"),
+    for campus, key, name, weather in [
+        ("sha", "gate", "西门", "晨光"),
+        ("sha", "library", "图书馆", "雨天"),
+        ("sha", "snow", "鸿雁路", "雪天"),
+        ("sha", "night", "景观湖", "银河夜"),
+        ("xitu", "gate", "西门", "傍晚"),
+        ("xitu", "street", "红楼商业街", "晴天"),
+        ("xitu", "snow", "教三楼", "雪天"),
+        ("xitu", "night", "时光广场", "银河夜"),
     ]:
         mobile = key == "night"
         size = {"width": 390, "height": 844} if mobile else {"width": 1280, "height": 800}
@@ -35,6 +39,8 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
                    lambda route: route.fulfill(content_type="audio/wav", body=fixture.getvalue()))
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(url)
+        page.click("#" + campus)
+        page.wait_for_selector(".reel")
         page.evaluate("localStorage.setItem('bupt.weather', '1')")
         page.click("#guide")
         assert page.is_visible("dialog")
@@ -69,7 +75,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
         assert page.locator("#qing").evaluate("a => a.volume === .23 && !a.paused")
         page.click("#done")
         assert page.locator("input[value=real]").is_checked()
-        assert page.locator("#menu button").count() == 111
+        assert page.locator("#menu button").count() == (31 if campus=="sha" else 111)
         if mobile:
             old = page.inner_text("#hint")
             button = page.locator("#forward")
@@ -78,7 +84,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright()
             page.wait_for_function("old => document.querySelector('#hint').textContent !== old", arg=old)
             page.mouse.up()
         page.click("nav a")
-        page.wait_for_selector(".reel")
+        page.wait_for_selector("#sha")
         page.close()
     browser.close()
     server.shutdown()

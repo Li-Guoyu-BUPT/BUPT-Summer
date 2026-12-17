@@ -3,7 +3,9 @@ import * as T from "three";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const load = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url)));
-const [camp, ...buildings] = load("collision4.json");
+const shahe = process.argv.includes("--shahe");
+if (shahe) globalThis.shahe=load("shahe8.json");
+const [camp, ...buildings] = shahe ? globalThis.shahe.polys : load("collision4.json");
 function inside(p, x, z) {
   let hit = false;
   for (let i = 0, j = p.length - 1; i < p.length; j = i++) {
@@ -13,11 +15,16 @@ function inside(p, x, z) {
   }
   return hit;
 }
+if (shahe) {
+  for (const [name,[x,z]] of Object.entries(globalThis.shahe.quick)) {
+    assert(inside(camp,x,z) && !buildings.some(p=>inside(p,x,z)), name);
+  }
+}
 const player = new T.Vector3(-222, 0, 188),
   scene = new T.Scene();
 const { students, update } = campusLife(
   scene,
-  load("routes6.json"),
+  shahe ? globalThis.shahe.routes : load("routes6.json"),
   () => 0,
   player,
   { position: new T.Vector3(-225, 1.7, 188) },

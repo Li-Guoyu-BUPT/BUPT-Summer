@@ -1,12 +1,22 @@
-<p align="center"><a href="https://li-guoyu-bupt.github.io/BUPT-Summer/"><img width="100%" alt="北邮之夏 · BUPT Summer — 北京邮电大学西土城校区 3D 漫游，点击进入" src="docs/cover.jpg"></a></p>
+<p align="center"><a href="https://li-guoyu-bupt.github.io/BUPT-Summer/"><img width="100%" alt="北邮之夏 · BUPT Summer — 北京邮电大学双校区 3D 漫游，点击进入" src="docs/cover.jpg"></a></p>
 
 <p align="center">
   <strong><a href="https://li-guoyu-bupt.github.io/BUPT-Summer/">在线漫游</a></strong>　 ·　 <a href="https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest">下载离线版</a>　 ·　 <a href="#操作指南">操作指南</a>　 ·　 <a href="https://github.com/Li-Guoyu-BUPT/BUPT-Summer/issues/new?template=campus.md">校园纠错</a>　 ·　 <a href="docs/README.en.md">English</a>
 </p>
 
-## 从西门到教三，你还认得这条路吗？
+## 北邮之夏 · 选择校区
 
-**北邮之夏** 把北京邮电大学西土城校区搬进了浏览器。从[晚霞里的西门](https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=gate)走进来，沿摩斯电码路穿过树荫。第一次来，可以提前找找上课的地方。毕业了，也可以再走一遍当年的路。
+在浏览器里走一遍北京邮电大学的两个校区。点击下图选择出发地和画风，漫游时点导航栏里的返回箭头就能重新选择校区。
+
+| [西土城校区 · 111 个地点](https://li-guoyu-bupt.github.io/BUPT-Summer/?campus=xitucheng) | [沙河校区 · 31 个地点](https://li-guoyu-bupt.github.io/BUPT-Summer/?campus=shahe) |
+| :---: | :---: |
+| [![西门晚霞 · 游戏实景](docs/gate.jpg)](https://li-guoyu-bupt.github.io/BUPT-Summer/?campus=xitucheng) | [![景观湖星夜 · Blender 渲染](docs/shahe/Night-Water.jpg)](https://li-guoyu-bupt.github.io/BUPT-Summer/?campus=shahe) |
+
+**沙河**　从[晨光里的西门](https://li-guoyu-bupt.github.io/BUPT-Summer/shahe.html?scene=gate&style=real)出发，沿鸿雁路走到图书馆，或者直接去[景观湖看星空](https://li-guoyu-bupt.github.io/BUPT-Summer/shahe.html?scene=night&style=real)。按 <kbd>6</kbd> 可以切回晨光。
+
+[沙河光影 · 63 张 Blender 渲染图](https://li-guoyu-bupt.github.io/BUPT-Summer/shahe/)　·　[沙河建模依据](docs/shahe/资料核查.md)　·　[下载 4K 图集与 Blender 工程](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/download/v8.0.0/Shahe-Atmosphere-4K.zip)
+
+**西土城**　从[晚霞里的西门](https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=gate)走进来，沿摩斯电码路穿过树荫。第一次来，可以提前找找上课的地方。毕业了，也可以再走一遍当年的路。
 
 **换个地方出发**　点击下方画面，直接进入对应的地点和天气。
 
@@ -24,7 +34,7 @@
 | :---: | :---: |
 | ![经典模式实机画面](docs/gate.jpg) | ![写实模式实机画面](docs/photo7.jpg) |
 
-两种模式共用 V7 全校室外模型。写实模式使用实景天空、路面纹理和玻璃反射，保留原有角色。实时画面会按距离简化植被、细部和光影，和 Blender Cycles 离线影片有差异。
+每个校区的两种模式共用同一套室外模型。写实模式使用实景天空、路面纹理和玻璃反射，保留原有角色。实时画面会按距离简化植被、细部和光影，和 Blender Cycles 离线影片有差异。
 
 ## 等一场雨，或是一次日落
 
@@ -40,7 +50,7 @@
 
 [在线版](https://li-guoyu-bupt.github.io/BUPT-Summer/) 推荐使用支持 WebGL 2 的桌面 Chrome 或 Edge。选好起点再点出发，首次进入需加载约 20.5 MB 的模型。手机上可按住「前进」行走，拖动画面转向。
 
-[下载离线试玩包](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest/download/BUPT-Summer-v7.1-play.zip)，解压后双击 **北邮漫游.html**，无需安装或联网。
+[下载离线试玩包](https://github.com/Li-Guoyu-BUPT/BUPT-Summer/releases/latest/download/BUPT-Summer-v8-play.zip)，解压后双击 **北邮漫游.html**，无需安装或联网。
 
 | 动作 | 电脑操作 |
 | --- | --- |
@@ -50,7 +60,7 @@
 | 切换画风 | <kbd>R</kbd> 经典 / 写实 |
 | 切换视角 | <kbd>G</kbd> 仰望　<kbd>M</kbd> 全景　<kbd>H</kbd> 隐藏界面 |
 
-**找一栋楼**　打开「地点」，用楼名、简称或地标搜索 111 个地点条目。试试「教三楼」「体育馆侧梯」或「音乐喷泉」。跳转后还能查看建模依据。
+**找一栋楼**　打开「地点」，用楼名、简称或地标搜索地点。试试「教三楼」「体育馆侧梯」或「音乐喷泉」。跳转后还能查看建模依据。
 
 **调节人流**　在「设置」里选择无人、稀疏、日常或热闹，对应 0、96、242 或 440 名虚拟学生。默认使用日常人流，音乐喷泉和高清画面默认关闭。浏览器允许本地存储时会记住设置。
 
@@ -82,7 +92,7 @@ npm run site --prefix work
 python -m http.server 8000 --directory docs
 ~~~
 
-访问 http://localhost:8000/ 预览网页，或直接打开 `outputs/v7/北邮漫游.html` 体验离线版。Windows 用户可选运行 `./work/launcher6.ps1` 生成未签名的启动器。启动器将内嵌网页解压到临时目录，再调用系统浏览器。
+访问 http://localhost:8000/ 预览网页，或直接打开 `outputs/v7/portable/北邮漫游.html` 体验离线版。西土城单校区的 Windows 用户还可以运行 `./work/launcher6.ps1` 生成未签名的启动器。启动器将内嵌网页解压到临时目录，再调用系统浏览器。
 
 | 文件 | 用途 |
 | --- | --- |

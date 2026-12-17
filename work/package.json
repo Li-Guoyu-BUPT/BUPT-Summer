@@ -1,11 +1,11 @@
 {
   "name": "bupt-summer",
   "private": true,
-  "version": "7.1.0",
+  "version": "8.0.0",
   "scripts": {
-    "build": "python -X utf8 game6.py",
-    "test": "node checkroutes.mjs",
-    "site": "python -X utf8 game6.py --site"
+    "build": "python -X utf8 game6.py && python -X utf8 game6.py --shahe && python -X utf8 portable.py",
+    "test": "node checkroutes.mjs && node checkroutes.mjs --shahe",
+    "site": "python -X utf8 game6.py --site && python -X utf8 game6.py --site --shahe"
   },
   "dependencies": {
     "three": "0.174.0"

@@ -4,9 +4,11 @@
 
 ## From the west gate to Teaching Building 3
 
-BUPT Summer is an unofficial, third-person tour of the Xitucheng campus of Beijing University of Posts and Telecommunications. We combine public map data, reference photographs and community feedback to reconstruct outdoor spaces in Blender and bring them to the browser with Three.js.
+BUPT Summer is an unofficial, third-person tour of the Xitucheng and Shahe campuses of Beijing University of Posts and Telecommunications. We combine public map data, reference photographs and community feedback to reconstruct outdoor spaces in Blender and bring them to the browser with Three.js.
 
-Start at the [west gate at sunset](https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=gate). Follow the tree-lined avenue to the fountain, or jump to one of 111 entries in the location menu. Virtual students choose paths at junctions and carry umbrellas when it rains. The game interface is in Chinese.
+Choose [Xitucheng](https://li-guoyu-bupt.github.io/BUPT-Summer/?campus=xitucheng) or [Shahe](https://li-guoyu-bupt.github.io/BUPT-Summer/?campus=shahe) at launch. Shahe has 31 locations and adds sunrise on key 6. The [Shahe gallery](https://li-guoyu-bupt.github.io/BUPT-Summer/shahe/) presents separate Blender renders.
+
+In Xitucheng, start at the [west gate at sunset](https://li-guoyu-bupt.github.io/BUPT-Summer/walk.html?scene=gate). Follow the tree-lined avenue to the fountain, or jump to one of 111 entries in the location menu. Virtual students choose paths at junctions and carry umbrellas when it rains. The game interface is in Chinese.
 
 Choose a starting point below to enter the scene directly.
 
@@ -28,7 +30,7 @@ Use **WASD** to walk, **Shift** to run, drag to look around and scroll to zoom. 
 
 ## Build
 
-From the repository root, with Node.js, npm and Python 3 installed, run the commands below. Open `outputs/v7/北邮漫游.html` in a desktop browser with WebGL 2 enabled.
+From the repository root, with Node.js, npm and Python 3 installed, run the commands below. Open `outputs/v7/portable/北邮漫游.html` in a desktop browser with WebGL 2 enabled.
 
 ~~~sh
 npm ci --prefix work
